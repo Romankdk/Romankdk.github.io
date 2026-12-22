@@ -205,8 +205,8 @@ footer a{color:var(--muted)}
   <main>
     <section id="about">
       <h2><span class="hash">#</span>About</h2>
-      <p class="lead">I'm a senior studying Computer Science &amp; Information Security at <strong>CUNY John Jay College of Criminal Justice</strong>, graduating in <strong>December 2026</strong>. My focus is security operations — triaging alerts, reading logs, analyzing phishing, and writing up what happened in plain language.</p>
-      <p>I put the coursework to work in a cybersecurity internship at the <strong>NYC Department of Social Services</strong>, where I monitored Splunk SIEM events across 15,000+ employees, and in my own Raspberry Pi home SOC lab. I hold CompTIA Security+ and the Google Cybersecurity Certificate, and I'm finishing Cisco's Ethical Hacker course.</p>
+      <p class="lead">I just completed my <strong>B.S. in Computer Science &amp; Information Security</strong> at <strong>CUNY John Jay College of Criminal Justice</strong> (December 2026). My focus is security operations — triaging alerts, reading logs, analyzing phishing, and writing up what happened in plain language. I like building small, readable security tools in Python and breaking things in my home lab to learn how to detect them.</p>
+      <p>I put the coursework to work in a cybersecurity internship at the <strong>NYC Department of Social Services</strong>, where I monitored Splunk SIEM events across 15,000+ employees, and in my own home SOC lab. I hold <strong>CompTIA Security+</strong>, the <strong>Google Cybersecurity Certificate</strong> and the <strong>AMD ROCm Certified Associate</strong> credential, and I'm finishing Cisco's Ethical Hacker course.</p>
       <div class="pills">
         <span class="pill">SOC operations</span><span class="pill">Digital forensics</span><span class="pill">GRC &amp; NIST</span><span class="pill">Network security</span><span class="pill">Linux</span><span class="pill">Python</span>
       </div>
@@ -215,12 +215,12 @@ footer a{color:var(--muted)}
     <section id="news">
       <h2><span class="hash">#</span>News</h2>
       <ul class="news">
-        <li><span class="date">Dec 2026</span><span class="what"><b>Graduating this month</b> with a B.S. in Computer Science &amp; Information Security from CUNY John Jay.</span></li>
-        <li><span class="date">Fall 2026</span><span class="what">Earned <b>CompTIA Security+</b>.</span></li>
-        <li><span class="date">2026</span><span class="what">Earned the <b>AMD ROCm Certified Associate</b> credential (issued by AMD via Credly).</span></li>
-        <li><span class="date">2026</span><span class="what">Completed Infosec's <b>Advanced Intrusion Detection for SOC Analysts</b> project path.</span></li>
-        <li><span class="date">Fall 2026</span><span class="what">Working through <b>CSCI 401 Cybersecurity Capstone II</b> — weekly SEED attack/defense labs and a Morris Worm team project.</span></li>
-        <li><span class="date">2026</span><span class="what">Started building a <b>secure file-sharing app</b> as my next cybersecurity project.</span></li>
+        <li><span class="date">Dec 2026</span><span class="what"><b>Completed my B.S.</b> in Computer Science &amp; Information Security at CUNY John Jay — all 120 credits done.</span></li>
+        <li><span class="date">Dec 2026</span><span class="what">Finished <b>secure-share</b>, an end-to-end encrypted, self-destructing file-sharing app (AES-256-GCM in the browser).</span></li>
+        <li><span class="date">Dec 2026</span><span class="what">Published three more security tools on GitHub: <b>logwatch</b>, <b>port-scanner</b> and a <b>phishing-email-analyzer</b>.</span></li>
+        <li><span class="date">Dec 2026</span><span class="what">Completed LinkedIn Learning courses: <b>Cybersecurity Foundations</b>, <b>Cybersecurity at Work</b>, and Infosec's <b>Advanced Intrusion Detection for SOC Analysts</b>.</span></li>
+        <li><span class="date">Fall 2026</span><span class="what">Earned <b>CompTIA Security+</b>, and the <b>AMD ROCm Certified Associate</b> credential (AMD via Credly).</span></li>
+        <li><span class="date">Fall 2026</span><span class="what">Finished <b>CSCI 401 Cybersecurity Capstone II</b> — weekly SEED attack/defense labs and a Morris Worm team project.</span></li>
       </ul>
     </section>
 
@@ -228,7 +228,8 @@ footer a{color:var(--muted)}
       <h2><span class="hash">#</span>Education</h2>
       <div class="item">
         <div class="row"><div><h3>John Jay College of Criminal Justice, CUNY</h3><div class="org">B.S. Computer Science &amp; Information Security</div></div><span class="when">2024 – Dec 2026</span></div>
-        <p>Upper-level work in operating systems, computer networking, cryptography &amp; cryptanalysis, Linux system administration &amp; security, network security &amp; forensics, and a two-semester cybersecurity capstone. Reaching the full 120 credits this semester.</p>
+        <p>Completed the full 120-credit degree. Upper-level work across security, systems and a two-semester cybersecurity capstone.</p>
+        <p style="margin-top:9px;font-size:.92rem;color:var(--muted)"><strong style="color:var(--head)">Selected coursework:</strong> Cybersecurity Capstone I &amp; II · Computer Security &amp; Forensics · Network Security &amp; Forensics · Cryptography &amp; Cryptanalysis · Linux System Administration &amp; Security · Operating Systems · Computer Networking · Computer Algorithms · Advanced Data Structures · Programming Languages · Probability &amp; Statistics · Ethics &amp; Information Technology.</p>
       </div>
       <div class="item">
         <div class="row"><div><h3>LaGuardia Community College, CUNY</h3><div class="org">A.S. Computer Science · Dean's List</div></div><span class="when">2022 – 2024</span></div>
@@ -262,21 +263,32 @@ footer a{color:var(--muted)}
 
     <section id="projects">
       <h2><span class="hash">#</span>Projects</h2>
+      <p style="color:var(--muted);margin-bottom:16px;font-size:.96rem">Small, readable security tools I build and keep on <a href="https://github.com/Romankdk" target="_blank" rel="noopener">GitHub</a>.</p>
       <div class="cards">
         <article class="card">
-          <div class="ct"><h3>Home SOC &amp; Honeypot Lab</h3><span class="state on">Ongoing</span></div>
-          <p>A Raspberry Pi running as a small SOC for my home network: a Cowrie SSH honeypot baits attackers, Pi-hole filters DNS, ntopng watches traffic, and Grafana brings it together. I use the live data to practice detection, IOC extraction and MITRE ATT&amp;CK mapping.</p>
-          <div class="tools"><span class="t">Raspberry Pi</span><span class="t">Cowrie</span><span class="t">Pi-hole</span><span class="t">ntopng</span><span class="t">Grafana</span></div>
+          <div class="ct"><h3><a href="https://github.com/Romankdk/secure-share" target="_blank" rel="noopener">secure-share ↗</a></h3><span class="state on">Finished</span></div>
+          <p>End-to-end encrypted, self-destructing file sharing. Files are encrypted with AES-256-GCM in the browser, the key lives only in the URL fragment, and the server ever sees ciphertext only.</p>
+          <div class="tools"><span class="t">Web Crypto API</span><span class="t">AES-256-GCM</span><span class="t">Flask</span></div>
         </article>
         <article class="card">
-          <div class="ct"><h3>Advanced Intrusion Detection for SOC Analysts</h3><span class="state on">Completed</span></div>
-          <p>An Infosec project path focused on detecting and investigating intrusions the way a SOC analyst does: tuning detection, reading alerts in context, and separating true positives from noise.</p>
-          <div class="tools"><span class="t">IDS/IPS</span><span class="t">Detection</span><span class="t">Alert triage</span></div>
+          <div class="ct"><h3><a href="https://github.com/Romankdk/home-soc-lab" target="_blank" rel="noopener">Home SOC Lab ↗</a></h3><span class="state on">Ongoing</span></div>
+          <p>A self-hosted SOC lab for my home network: a Cowrie SSH honeypot baits attackers, Pi-hole filters DNS, ntopng watches traffic, and Grafana brings it together on Ubuntu + VirtualBox. I use the live data to practice detection, IOC extraction and MITRE ATT&amp;CK mapping.</p>
+          <div class="tools"><span class="t">Cowrie</span><span class="t">Pi-hole</span><span class="t">ntopng</span><span class="t">Grafana</span><span class="t">Linux</span></div>
         </article>
         <article class="card">
-          <div class="ct"><h3>Secure File-Sharing App</h3><span class="state ip">In progress</span></div>
-          <p>My next build: a file-sharing application with security designed in from the start — encryption, access control and safe handling of uploads.</p>
-          <div class="tools"><span class="t">Encryption</span><span class="t">Access control</span><span class="t">App security</span></div>
+          <div class="ct"><h3><a href="https://github.com/Romankdk/logwatch" target="_blank" rel="noopener">logwatch ↗</a></h3><span class="state on">Completed</span></div>
+          <p>A log-based intrusion detector that flags brute-force logins, break-ins, web attacks and port scans across SSH, web-server and firewall logs — the kind of triage a SOC analyst does by hand, automated.</p>
+          <div class="tools"><span class="t">Python</span><span class="t">Log analysis</span><span class="t">Detection</span></div>
+        </article>
+        <article class="card">
+          <div class="ct"><h3><a href="https://github.com/Romankdk/port-scanner" target="_blank" rel="noopener">port-scanner ↗</a></h3><span class="state on">Completed</span></div>
+          <p>A network security scanner: port scanning, service identification, TLS checks, change tracking between runs, and clean HTML reports.</p>
+          <div class="tools"><span class="t">Python</span><span class="t">Nmap concepts</span><span class="t">TLS</span></div>
+        </article>
+        <article class="card">
+          <div class="ct"><h3><a href="https://github.com/Romankdk/phishing-email-analyzer" target="_blank" rel="noopener">phishing-email-analyzer ↗</a></h3><span class="state on">Completed</span></div>
+          <p>Scores emails for phishing risk — spoofed senders, lookalike domains, suspicious URLs and social-engineering language — turning a reported email into a quick verdict.</p>
+          <div class="tools"><span class="t">Python</span><span class="t">Phishing analysis</span><span class="t">Email headers</span></div>
         </article>
         <article class="card">
           <div class="ct"><h3>Cloud Malware Scanner</h3><span class="state on">Completed</span></div>
@@ -285,7 +297,7 @@ footer a{color:var(--muted)}
         </article>
         <article class="card">
           <div class="ct"><h3>Windows Artifact Investigation</h3><span class="state on">Completed</span></div>
-          <p>Reconstructed user activity from Windows artifacts with Eric Zimmerman's JumpList and ShellBags explorers and analyzed disk images in Autopsy — separate artifacts combined into one timeline.</p>
+          <p>A forensics project from my coursework: reconstructed user activity from Windows artifacts with Eric Zimmerman's JumpList and ShellBags explorers and analyzed disk images in Autopsy — separate artifacts combined into one timeline.</p>
           <div class="tools"><span class="t">Autopsy</span><span class="t">Zimmerman tools</span><span class="t">Timeline</span></div>
         </article>
       </div>
@@ -317,15 +329,23 @@ footer a{color:var(--muted)}
         <li><div><b>CompTIA Security+</b><span>CompTIA</span></div><span class="state on">Earned</span></li>
         <li><div><b>Google Cybersecurity Professional Certificate</b><span>Google · Coursera</span></div><span class="state on">Earned</span></li>
         <li><div><b>AMD ROCm Certified Associate</b><span>AMD · verified on Credly</span></div><span class="state on">Earned</span></li>
-        <li><div><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy</span></div><span class="state on">Earned</span></li>
-        <li><div><b>Advanced Intrusion Detection for SOC Analysts</b><span>Infosec</span></div><span class="state on">Completed</span></li>
+        <li><div><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy · Sep 2026</span></div><span class="state on">Earned</span></li>
         <li><div><b>Ethical Hacker</b><span>Cisco Networking Academy</span></div><span class="state ip">In progress</span></li>
       </ul>
+
+      <h3 style="font-size:1rem;margin:22px 0 2px;color:var(--head)">LinkedIn Learning courses</h3>
+      <ul class="certs">
+        <li><div><b>Cybersecurity Foundations</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state on">Completed</span></li>
+        <li><div><b>Cybersecurity at Work</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state on">Completed</span></li>
+        <li><div><b>Advanced Intrusion Detection for SOC Analysts</b><span>Infosec, via LinkedIn Learning · Dec 2026</span></div><span class="state on">Completed</span></li>
+      </ul>
+
       <div class="certview">
         <img class="badge" src="certs/cisco-badge.png" alt="Cisco Networking Academy verified badge: Introduction to Cybersecurity" width="192" height="192">
+        <img class="badge" src="certs/amd-rocm-badge.png" alt="AMD ROCm Certified Associate badge" width="340" height="340">
         <div class="cv-txt">
-          <b>Introduction to Cybersecurity</b>
-          <div style="color:var(--faint);font-size:.84rem;margin-top:3px">Cisco Networking Academy · completed Sep 6, 2026</div>
+          <b>Verified credentials</b>
+          <div style="color:var(--faint);font-size:.84rem;margin-top:3px">Cisco Introduction to Cybersecurity (Sep 6, 2026) · AMD ROCm Certified Associate (Credly)</div>
           <button class="certthumb" id="certOpen" aria-label="View the Cisco certificate full size" style="margin-top:10px">
             <img src="certs/cisco-certificate.jpg" alt="Certificate of completion for Introduction to Cybersecurity, awarded to Yogendra Khadka" width="1210" height="935" loading="lazy">
           </button>
@@ -340,8 +360,9 @@ footer a{color:var(--muted)}
         <div class="srow"><div class="h">Network &amp; monitoring</div><div class="l">TCP/IP · DNS · firewalls · IDS/IPS · Wireshark · tcpdump · ntopng</div></div>
         <div class="srow"><div class="h">Digital forensics</div><div class="l">Autopsy · JumpList &amp; ShellBags explorers · Windows artifacts · timeline analysis</div></div>
         <div class="srow"><div class="h">GRC &amp; frameworks</div><div class="l">NIST CSF · NIST SP 800-53 · risk assessment · control testing · compliance reporting</div></div>
-        <div class="srow"><div class="h">Systems &amp; cloud</div><div class="l">Linux (Ubuntu) · Windows 10/11/Server · AWS EC2 · Azure · Docker · VMware</div></div>
-        <div class="srow"><div class="h">Scripting &amp; tools</div><div class="l">Python · PowerShell · Bash · SQL · Git · Azure DevOps</div></div>
+        <div class="srow"><div class="h">Systems &amp; cloud</div><div class="l">Linux (Ubuntu) · Windows 10/11/Server · AWS EC2 · Azure · Docker · VMware · VirtualBox</div></div>
+        <div class="srow"><div class="h">Scripting &amp; dev</div><div class="l">Python · Bash · PowerShell · SQL · Flask · Web Crypto API · Git</div></div>
+        <div class="srow"><div class="h">Design &amp; media</div><div class="l">Figma · Adobe Photoshop · Illustrator · Premiere Pro · prior UI design experience</div></div>
       </div>
     </section>
 
