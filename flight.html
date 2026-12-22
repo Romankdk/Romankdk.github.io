@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drive — Yogendra Khadka</title>
-<meta name="description" content="Drive a little car through a toy town to explore Yogendra (Roman) Khadka's cybersecurity portfolio. A playable 3D portfolio.">
+<title>Explore — Roman Khadka</title>
+<meta name="description" content="Drive through Roman Khadka's three worlds — Cybersecurity, Cinematic and Drones — in a playable 3D portfolio.">
 <style>
   :root{
     --cyan:#19b6c9; --cyan-soft:rgba(25,182,201,.16); --gold:#f2c14e; --ok:#57c88a;
@@ -30,6 +30,7 @@
   .btn:hover{border-color:var(--cyan);background:var(--glass2)}
   .btn.gold{background:linear-gradient(135deg,#f3d27a,#e0a92f);color:#2a2008;border:0}
   .pill{font:600 .6rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--cyan-soft);color:#bdf0f7;border:1px solid var(--line)}
+  #worldTag{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:700 .8rem var(--f);letter-spacing:.02em;white-space:nowrap}
   #ringCount{position:absolute;left:14px;bottom:150px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:700 .92rem var(--f)}
   #ringCount b{color:var(--gold)}
   #hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font:500 .76rem var(--f);color:#dfe8f5;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
@@ -37,7 +38,7 @@
   #toast.on{opacity:1;transform:translate(-50%,0)}
   #mapWrap{position:absolute;right:14px;bottom:14px;width:182px;height:182px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:8px}
   #map{width:100%;height:100%;display:block;border-radius:8px}
-  @media (max-width:720px){#mapWrap{width:124px;height:124px}#ringCount{bottom:128px}}
+  @media (max-width:720px){#mapWrap{width:124px;height:124px}#ringCount{bottom:128px}#worldTag{font-size:.7rem;top:58px}}
 
   #sticks{position:fixed;inset:0;z-index:6;pointer-events:none}
   .stick{position:absolute;bottom:26px;width:116px;height:116px;border-radius:50%;background:rgba(10,20,36,.3);border:1.5px solid rgba(255,255,255,.25);pointer-events:auto;touch-action:none}
@@ -46,10 +47,14 @@
   .stick .lbl{position:absolute;left:0;right:0;top:-20px;text-align:center;font:600 .6rem var(--mono);letter-spacing:.08em;opacity:.7;text-transform:uppercase}
 
   .overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 50% 10%,rgba(20,50,80,.45),rgba(6,12,24,.8));backdrop-filter:blur(5px)}
-  .card{width:min(580px,100%);background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 40px 100px -40px rgba(0,0,0,.8);max-height:94vh;overflow:auto}
+  .card{width:min(600px,100%);background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 40px 100px -40px rgba(0,0,0,.8);max-height:94vh;overflow:auto}
   .card h1{margin:0;font-size:clamp(1.9rem,6vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1}
   .card h1 span{background:linear-gradient(100deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
   .card .sub{color:#cfe0f5;margin:12px 0 0;font-size:.98rem}
+  .worlds3{display:flex;gap:8px;margin:16px 0 2px;flex-wrap:wrap}
+  .worlds3 .w{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:rgba(255,255,255,.04)}
+  .worlds3 .w b{display:block;font-size:.96rem}
+  .worlds3 .w small{color:#9fb0c8;font-size:.78rem}
   .seg{display:flex;gap:7px;margin:8px 0 2px;flex-wrap:wrap}
   .seg .lab{width:100%;font:600 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c8;margin-top:12px}
   .seg button{cursor:pointer;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfe0f5;border-radius:11px;padding:10px 12px;font-size:.9rem;transition:.2s;flex:1;min-width:92px}
@@ -62,7 +67,7 @@
   .muted{color:#9fb0c8;font-size:.84rem}
   .links{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
 
-  #panel{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);z-index:15;transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);background:var(--glass2);backdrop-filter:blur(22px);border-left:1px solid var(--line);box-shadow:-30px 0 80px -40px rgba(0,0,0,.7);display:flex;flex-direction:column}
+  #panel{position:fixed;top:0;right:0;height:100%;width:min(448px,100%);z-index:15;transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);background:var(--glass2);backdrop-filter:blur(22px);border-left:1px solid var(--line);box-shadow:-30px 0 80px -40px rgba(0,0,0,.7);display:flex;flex-direction:column}
   #panel.on{transform:none}
   .p-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
   .p-head h2{margin:0;font-size:1.5rem;font-weight:800}
@@ -78,14 +83,16 @@
   .p-body .item2 .s{display:block;color:#9fb0c8;font-size:.82rem;margin-top:2px}
   .p-body .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .p-body .t{font:600 .68rem var(--mono);background:var(--cyan-soft);color:#bdf0f7;border-radius:5px;padding:2px 8px}
+  .p-body .note{background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.3);border-radius:10px;padding:10px 12px;color:#f2d079;font-size:.84rem}
   .state{font:600 .62rem var(--mono);padding:2px 8px;border-radius:999px}
   .state.on{background:rgba(87,200,138,.16);color:#8fe0ad}
   .state.ip{background:rgba(242,193,78,.16);color:#f2d079}
-  #menu{position:fixed;top:58px;right:14px;z-index:16;width:228px;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:8px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
+  #menu{position:fixed;top:58px;right:14px;z-index:16;width:244px;max-height:78vh;overflow:auto;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:8px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
   #menu.on{transform:none;opacity:1;pointer-events:auto}
-  #menu button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:10px 11px;border-radius:9px;cursor:pointer;font-size:.92rem;text-align:left}
+  #menu button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:.9rem;text-align:left}
   #menu button:hover{background:rgba(255,255,255,.08)}
   #menu .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  #menu .grp{font:600 .58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8aa0bd;padding:8px 11px 3px}
   #menu .sep{height:1px;background:var(--line);margin:6px 4px}
   #menu a{display:block;padding:9px 11px;border-radius:9px;font-size:.88rem;color:#cfe0f5;text-decoration:none}
   #menu a:hover{background:rgba(255,255,255,.08)}
@@ -100,7 +107,7 @@
 <body>
 <canvas id="world"></canvas>
 
-<div id="loader"><div style="text-align:center"><div class="l">BUILDING TOWN…</div><div class="bar"><i></i></div></div></div>
+<div id="loader"><div style="text-align:center"><div class="l">BUILDING WORLDS…</div><div class="bar"><i></i></div></div></div>
 
 <div id="hud" class="hidden" aria-hidden="true">
   <div class="tl">
@@ -108,15 +115,16 @@
     <div class="gauge"><div class="k">Gear</div><div class="v"><span id="gGear">N</span></div></div>
     <div class="gauge"><div class="k">Mode</div><div class="v" style="font-size:.92rem"><span id="gMode">EASY</span></div></div>
   </div>
+  <div id="worldTag">Entry Plaza</div>
   <div class="tr">
     <span class="pill" id="pBoost" style="opacity:.4">Boost</span>
     <button class="btn" id="btnWeather" title="Change weather (G)">☀ Day</button>
     <button class="btn" id="btnSound" title="Sound (N)">🔊</button>
     <button class="btn" id="btnMode" title="Easy / Sport (T)">Sport</button>
     <button class="btn" id="btnView" title="Camera (V)">View</button>
-    <button class="btn" id="btnMenu">☰</button>
+    <button class="btn" id="btnMenu">☰ Worlds</button>
   </div>
-  <div id="ringCount">Rings <b><span id="rNow">0</span>/<span id="rTot">0</span></b></div>
+  <div id="ringCount">Checkpoints <b><span id="rNow">0</span>/<span id="rTot">0</span></b></div>
   <div id="mapWrap"><canvas id="map" width="340" height="340"></canvas></div>
   <div id="hint"></div>
   <div id="toast"></div>
@@ -136,8 +144,13 @@
 
 <div class="overlay hidden" id="intro">
   <div class="card">
-    <h1>Fly my <span>portfolio</span></h1>
-    <p class="sub">I'm Yogendra (Roman) Khadka — a cybersecurity analyst. Drive the little car around town and pull up to a landmark to open each part of my portfolio.</p>
+    <h1>Roman Khadka — <span>three worlds</span></h1>
+    <p class="sub">Cybersecurity analyst and creative technologist. Drive the car through my little universe and pull up to any display to open it — no 3D-game skills needed.</p>
+    <div class="worlds3">
+      <div class="w"><b>🛡 Cybersecurity</b><small>SOC, GRC, labs & projects</small></div>
+      <div class="w"><b>🎬 Cinematic</b><small>film & photography</small></div>
+      <div class="w"><b>🚁 Drones & Beyond</b><small>FPV builds & tech</small></div>
+    </div>
     <div class="seg" id="modePick"><span class="lab">Driving</span>
       <button data-mode="easy" class="sel"><b>Easy</b>arcade grip</button>
       <button data-mode="sport"><b>Sport</b>loose &amp; driftier</button>
@@ -157,7 +170,7 @@
       <div><kbd>Space</kbd> handbrake &nbsp; <kbd>Shift</kbd> boost</div>
       <div><kbd>H</kbd> honk &nbsp; <kbd>G</kbd> weather</div>
     </div>
-    <button class="btn gold big" id="btnStart">▶ Start driving</button>
+    <button class="btn gold big" id="btnStart">▶ Enter the world</button>
     <div class="links">
       <a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a>
       <a href="#" id="skipFly">Just show me the sections →</a>
@@ -169,7 +182,7 @@
 <div class="overlay hidden" id="fallback">
   <div class="card">
     <h1>Roman Khadka</h1>
-    <p class="sub">The 3D flight view isn't running here, so here are the links straight up.</p>
+    <p class="sub">The 3D view isn't running here, so here are the links straight up.</p>
     <div class="links" style="font-size:1rem;gap:20px">
       <a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a><a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </div>
@@ -183,43 +196,87 @@
 var $=function(s){return document.querySelector(s);};
 var TAU=Math.PI*2;
 
-/* ========== section content ========== */
+/* ========== section content (updated info) ========== */
 var SECTIONS={
-  about:{t:"About",tag:"Who I am",color:"#19b6c9",html:
-    '<p>I just completed a <b>B.S. in Computer Science &amp; Information Security</b> at CUNY John Jay (Dec 2026). I work in security operations — triaging alerts, reading logs, analyzing phishing, and writing up what happened in plain language.</p>'+
-    '<p>I hold CompTIA Security+, the Google Cybersecurity Certificate and the AMD ROCm Certified Associate credential, and I run a home SOC lab with an SSH honeypot and traffic monitoring.</p>'+
-    '<div class="tags"><span class="t">SOC ops</span><span class="t">Digital forensics</span><span class="t">GRC / NIST</span><span class="t">Linux</span><span class="t">Python</span></div>'},
-  projects:{t:"Projects",tag:"What I build",color:"#f2c14e",html:
-    '<div class="item2"><b><a href="https://github.com/Romankdk/secure-share" target="_blank" rel="noopener">secure-share ↗</a></b> <span class="state on">Finished</span><span class="s">End-to-end encrypted, self-destructing file sharing — AES-256-GCM in the browser, server stores only ciphertext.</span></div>'+
-    '<div class="item2"><b><a href="https://github.com/Romankdk/home-soc-lab" target="_blank" rel="noopener">Home SOC Lab ↗</a></b><span class="s">Cowrie SSH honeypot, Pi-hole, ntopng and Grafana — live data for detection and MITRE ATT&amp;CK practice.</span></div>'+
-    '<div class="item2"><b><a href="https://github.com/Romankdk/logwatch" target="_blank" rel="noopener">logwatch ↗</a></b><span class="s">Log-based intrusion detector: brute-force, break-ins, web attacks and port scans.</span></div>'+
-    '<div class="item2"><b><a href="https://github.com/Romankdk/port-scanner" target="_blank" rel="noopener">port-scanner ↗</a></b><span class="s">Network scanner — services, TLS checks, change tracking and HTML reports.</span></div>'+
+  intro:{t:"About Roman",tag:"Who I am",color:"#19b6c9",world:null,html:
+    '<p>I\'m <b>Yogendra (Roman) Khadka</b> — I just finished a <b>B.S. in Computer Science &amp; Information Security</b> at CUNY John Jay (Dec 2026), and I\'m heading into security operations: triaging alerts, reading logs, analyzing phishing, and writing up what happened in plain language.</p>'+
+    '<p>I hold CompTIA Security+, the Google Cybersecurity Certificate and the AMD ROCm Certified Associate credential, and I run a home SOC lab. Away from the terminal I\'m a filmmaker and an FPV drone pilot — so this site is split into three worlds.</p>'+
+    '<div class="tags"><span class="t">SOC ops</span><span class="t">GRC / NIST</span><span class="t">Digital forensics</span><span class="t">Filmmaking</span><span class="t">FPV</span></div>'},
+
+  cyber_dss:{t:"DSS Internship",tag:"Cybersecurity · Experience",color:"#2f6bff",world:"cyber",html:
+    '<div class="item2"><b>Cybersecurity &amp; GRC Analyst Intern</b><span class="s">NYC Dept. of Social Services · Jun–Aug 2025</span></div>'+
+    '<p>Worked across a 15,000+ employee agency on governance, risk &amp; compliance and security operations:</p>'+
+    '<div class="item2"><b>SIEM &amp; monitoring</b><span class="s">Triaged Splunk dashboards and analyzed security- and training-related data (simulated demo data shown in the world).</span></div>'+
+    '<div class="item2"><b>GRC &amp; compliance</b><span class="s">NIST CSF / 800-53 assessments, control tracking and employee security-training analytics.</span></div>'+
+    '<div class="item2"><b>Awareness training</b><span class="s">New-employee orientation, phishing &amp; repeat-clicker training, smishing and suspicious-message reporting.</span></div>'+
+    '<div class="item2"><b>AI knowledge management</b><span class="s">Integrated an internal LLM (AnythingLLM) into GRC workflows; tracked work in Azure DevOps.</span></div>'+
+    '<h3>Earlier roles</h3>'+
+    '<div class="item2"><b>Student IT Technician</b><span class="s">Norwich University ITS · 2022 — cut incidents ~30% across 500+ endpoints.</span></div>'+
+    '<div class="item2"><b>UI Designer</b><span class="s">Vine Software Innovation · Nepal · 2020 — websites, apps and logos in Figma, Illustrator, Photoshop.</span></div>'},
+
+  cyber_lab:{t:"Home SOC Lab",tag:"Cybersecurity · Lab",color:"#2f6bff",world:"cyber",html:
+    '<p>A self-built detection playground running on my own hardware.</p>'+
+    '<div class="item2"><b>Server &amp; virtualization</b><span class="s">Ubuntu home server with VirtualBox VMs, personal storage and media streaming.</span></div>'+
+    '<div class="item2"><b>Honeypot &amp; monitoring</b><span class="s">Cowrie SSH honeypot, Pi-hole, ntopng and Grafana — live attacker data to practice detection.</span></div>'+
+    '<div class="item2"><b>Practice</b><span class="s">Mapping activity to MITRE ATT&amp;CK and tuning alerts on real traffic.</span></div>'+
+    '<div class="tags"><span class="t">Linux</span><span class="t">Cowrie</span><span class="t">Grafana</span><span class="t">MITRE ATT&amp;CK</span></div>'},
+
+  cyber_projects:{t:"Security Projects",tag:"Cybersecurity · Builds",color:"#2f6bff",world:"cyber",html:
+    '<div class="item2"><b><a href="https://github.com/Romankdk/secure-share" target="_blank" rel="noopener">secure-share ↗</a></b> <span class="state on">Finished</span><span class="s">End-to-end encrypted, self-destructing file sharing — AES-256-GCM in the browser; server stores only ciphertext.</span></div>'+
+    '<div class="item2"><b><a href="https://github.com/Romankdk/home-soc-lab" target="_blank" rel="noopener">home-soc-lab ↗</a></b><span class="s">Infra and configs behind the SOC lab above.</span></div>'+
+    '<div class="item2"><b><a href="https://github.com/Romankdk/logwatch" target="_blank" rel="noopener">logwatch ↗</a></b><span class="s">Log-based intrusion detector: brute-force, break-ins, web attacks, port scans.</span></div>'+
+    '<div class="item2"><b><a href="https://github.com/Romankdk/port-scanner" target="_blank" rel="noopener">port-scanner ↗</a></b><span class="s">Network scanner — services, TLS checks, change tracking, HTML reports.</span></div>'+
     '<div class="item2"><b><a href="https://github.com/Romankdk/phishing-email-analyzer" target="_blank" rel="noopener">phishing-email-analyzer ↗</a></b><span class="s">Scores emails for phishing risk: spoofed senders, lookalike domains, bad URLs.</span></div>'+
+    '<div class="item2"><b>Cloud Malware Scanner · Windows Artifact Investigation</b><span class="s">Coursework / lab projects.</span></div>'+
     '<p style="margin-top:12px"><a href="https://github.com/Romankdk" target="_blank" rel="noopener">More on GitHub →</a></p>'},
-  experience:{t:"Experience",tag:"Where I've worked",color:"#bc4b51",html:
-    '<div class="item2"><b>Cybersecurity Analyst Intern</b><span class="s">NYC Dept. of Social Services · Jun–Aug 2025</span><span class="s" style="margin-top:6px">Triaged Splunk SIEM across 15,000+ employees, ran NIST CSF / 800-53 assessments, built security-awareness training delivered org-wide, and integrated AI (AnythingLLM) into GRC workflows.</span></div>'+
-    '<div class="item2"><b>Student IT Technician</b><span class="s">Norwich University ITS · 2022</span><span class="s" style="margin-top:6px">Cut security incidents ~30% across 500+ Windows/Linux endpoints; managed access controls and assets.</span></div>'+
-    '<div class="item2"><b>UI Designer</b><span class="s">Vine Software Innovation · Nepal · 2020</span><span class="s" style="margin-top:6px">Designed websites, apps and logos in Figma, Illustrator and Photoshop.</span></div>'},
-  certs:{t:"Certifications",tag:"Credentials",color:"#57c88a",html:
+
+  cyber_certs:{t:"Certifications",tag:"Cybersecurity · Credentials",color:"#2f6bff",world:"cyber",html:
     '<div class="item2"><b>CompTIA Security+</b> <span class="state on">Earned</span></div>'+
     '<div class="item2"><b>Google Cybersecurity Professional Certificate</b> <span class="state on">Earned</span></div>'+
     '<div class="item2"><b>AMD ROCm Certified Associate</b> <span class="state on">Earned</span><span class="s">AMD · Credly</span></div>'+
     '<div class="item2"><b>Cisco Introduction to Cybersecurity</b> <span class="state on">Earned</span></div>'+
     '<div class="item2"><b>Cisco Ethical Hacker</b> <span class="state ip">In progress</span></div>'+
     '<h3>LinkedIn Learning</h3><p style="font-size:.86rem">Cybersecurity Foundations · Cybersecurity at Work · Advanced Intrusion Detection for SOC Analysts · Ethical Hacking: Wireless Networks · OT Cybersecurity Essentials · Practical GitHub Actions</p>'+
-    '<p><a href="index.html#certifications">See the certificate gallery →</a></p>'},
-  contact:{t:"Contact",tag:"Reach me",color:"#5390d9",html:
+    '<p><a href="index.html#certifications">See the full certificate gallery →</a></p>'},
+
+  cine_work:{t:"Filmmaking",tag:"Cinematic · Craft",color:"#e8903a",world:"cine",html:
+    '<p>I shoot and edit — cinematography, lighting and shot planning. I like building a look on a set: motivated practical lights, controlled contrast, and a camera move that earns its place.</p>'+
+    '<div class="item2"><b>What I do</b><span class="s">Short films, music-video sets, photography, and shot/story planning.</span></div>'+
+    '<div class="item2"><b>Tools</b><span class="s">Camera + interchangeable lenses, gimbals, light stands &amp; softboxes; editing on a dedicated workspace.</span></div>'+
+    '<div class="note">Reel and stills go here — send me the links or files and I\'ll wire them in.</div>'},
+
+  cine_gallery:{t:"Showreel & Stills",tag:"Cinematic · Gallery",color:"#e8903a",world:"cine",html:
+    '<p>A gallery of film stills and photography lives on this screen in the world.</p>'+
+    '<div class="note">Placeholder — add your image files and video links (YouTube/Vimeo) and this becomes a real gallery, without baking every clip into the 3D scene.</div>'+
+    '<div class="tags"><span class="t">Photography</span><span class="t">Film stills</span><span class="t">Music video</span></div>'},
+
+  drone_build:{t:"FPV Drones",tag:"Drones · Build",color:"#37c88a",world:"drone",html:
+    '<p>I fly and build FPV drones — custom frames, motors, props, and the goggles-and-controller setup.</p>'+
+    '<div class="item2"><b>Workbench</b><span class="s">Frames, motors, props and tools; batteries, chargers and storage.</span></div>'+
+    '<div class="item2"><b>Flying</b><span class="s">FPV piloting and freestyle / exploration.</span></div>'+
+    '<div class="note">Build specs and flight footage go here — send me the details and links and I\'ll add them (I won\'t make up specs).</div>'},
+
+  drone_tech:{t:"Tech & Beyond",tag:"Drones · Lab",color:"#37c88a",world:"drone",html:
+    '<p>The rest of the workshop: a tinkering corner for personal tech projects and experiments.</p>'+
+    '<div class="item2"><b>Home lab &amp; tech</b><span class="s">Hardware, networking and automation experiments (ties into the SOC lab).</span></div>'+
+    '<div class="item2"><b>Other interests</b><span class="s">A small collection of creative side-projects.</span></div>'},
+
+  contact:{t:"Contact",tag:"Reach me",color:"#5390d9",world:null,html:
     '<p>Open to entry-level SOC / security analyst roles. Email is fastest.</p>'+
     '<div class="item2"><b><a href="mailto:khadkaroman200@gmail.com">khadkaroman200@gmail.com</a></b><span class="s">Email</span></div>'+
     '<div class="item2"><b><a href="https://www.linkedin.com/in/roman-khadka1/" target="_blank" rel="noopener">linkedin.com/in/roman-khadka1</a></b><span class="s">LinkedIn</span></div>'+
     '<div class="item2"><b><a href="https://github.com/Romankdk" target="_blank" rel="noopener">github.com/Romankdk</a></b><span class="s">GitHub</span></div>'+
     '<div class="item2"><b><a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></b><span class="s">One page</span></div>'}
 };
-var ZONE_ORDER=["about","projects","experience","certs","contact"];
-var ZPOS={about:[-150,-120],projects:[150,-120],experience:[0,-185],certs:[-160,130],contact:[165,120]};
+var ZONE_ORDER=["intro","cyber_dss","cyber_lab","cyber_projects","cyber_certs","cine_work","cine_gallery","drone_build","drone_tech","contact"];
+var ZPOS={intro:[0,135],cyber_dss:[-150,-105],cyber_lab:[-250,-140],cyber_projects:[-150,-210],cyber_certs:[-262,-45],cine_work:[165,-120],cine_gallery:[252,-182],drone_build:[130,155],drone_tech:[232,78],contact:[-155,158]};
+var WORLDS={
+  cyber:{c:[-205,-128],color:0x2f6bff,name:"🛡 Cybersecurity"},
+  cine:{c:[210,-150],color:0xe8903a,name:"🎬 Cinematic"},
+  drone:{c:[178,118],color:0x37c88a,name:"🚁 Drones & Beyond"}
+};
 
 /* ========== boot checks ========== */
-var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hasWebGL=(function(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false;}})();
 if(!hasWebGL || typeof THREE==="undefined"){ $("#loader").classList.add("hidden"); $("#fallback").classList.remove("hidden"); return; }
 
@@ -232,20 +289,18 @@ function makeMatcap(kind){
   else stops=[["#9fb6e0",0],["#5a6ea0",.38],["#2b3a63",.72],["#131c33",1]];
   var lg=g.createLinearGradient(0,0,0,128);for(var i=0;i<stops.length;i++)lg.addColorStop(stops[i][1],stops[i][0]);
   g.fillStyle=lg;g.beginPath();g.arc(64,64,64,0,TAU);g.fill();
-  // soft highlight upper-left
   var hl=g.createRadialGradient(44,40,2,44,40,52);
   hl.addColorStop(0,kind==="night"?"rgba(180,200,255,.55)":"rgba(255,255,255,.85)");hl.addColorStop(1,"rgba(255,255,255,0)");
   g.fillStyle=hl;g.beginPath();g.arc(64,64,64,0,TAU);g.fill();
-  // rim lower-right
   var rl=g.createRadialGradient(92,96,2,92,96,46);
   rl.addColorStop(0,kind==="sunset"?"rgba(255,180,120,.4)":"rgba(140,170,210,.32)");rl.addColorStop(1,"rgba(255,255,255,0)");
   g.fillStyle=rl;g.beginPath();g.arc(64,64,64,0,TAU);g.fill();
   var t=new THREE.CanvasTexture(c);t.needsUpdate=true;return t;
 }
 var MC={day:makeMatcap("day"),sunset:makeMatcap("sunset"),night:makeMatcap("night")};
-var matcapMats=[]; // registry to swap
+var matcapMats=[];
 function mat(color){var m=new THREE.MeshMatcapMaterial({color:new THREE.Color(color),matcap:MC.day});matcapMats.push(m);return m;}
-var winMat=new THREE.MeshBasicMaterial({color:0xbfe3ff}); // windows (glow at night)
+var winMat=new THREE.MeshBasicMaterial({color:0xbfe3ff});
 var updatables=[], swayUniforms=[];
 
 /* ========== renderer / scene ========== */
@@ -254,34 +309,30 @@ var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreferen
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
 renderer.setSize(innerWidth,innerHeight);
 var scene=new THREE.Scene();
-var camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,2000);
-camera.position.set(0,40,90);
+var camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,2400);
+camera.position.set(0,40,120);
 
-/* sky dome */
 var skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{top:{value:new THREE.Color(0x4aa6e8)},bot:{value:new THREE.Color(0xcdeafc)}},
   vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
   fragmentShader:"varying vec3 vP;uniform vec3 top;uniform vec3 bot;void main(){float h=normalize(vP).y*.5+.5;gl_FragColor=vec4(mix(bot,top,clamp(h,0.,1.)),1.);}"});
-var sky=new THREE.Mesh(new THREE.SphereGeometry(1200,24,16),skyMat);scene.add(sky);
-scene.fog=new THREE.Fog(0xcdeafc,180,620);
-/* sun sprite */
+var sky=new THREE.Mesh(new THREE.SphereGeometry(1400,24,16),skyMat);scene.add(sky);
+scene.fog=new THREE.Fog(0xcdeafc,220,760);
 var sunTex=(function(){var c=document.createElement("canvas");c.width=c.height=64;var g=c.getContext("2d");var rg=g.createRadialGradient(32,32,2,32,32,32);rg.addColorStop(0,"#fff");rg.addColorStop(.3,"#fff6cf");rg.addColorStop(1,"rgba(255,240,180,0)");g.fillStyle=rg;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
-var sun=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,transparent:true,depthWrite:false}));sun.scale.set(120,120,1);sun.position.set(-300,260,-400);scene.add(sun);
-/* stars (night) */
-var starGeo=new THREE.BufferGeometry();var sp=[];for(var i=0;i<380;i++){var v=new THREE.Vector3((Math.random()-.5)*2,Math.random()*.7+.1,(Math.random()-.5)*2).normalize().multiplyScalar(900);sp.push(v.x,v.y,v.z);}starGeo.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));
+var sun=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,transparent:true,depthWrite:false}));sun.scale.set(140,140,1);sun.position.set(-340,300,-460);scene.add(sun);
+var starGeo=new THREE.BufferGeometry();var sp=[];for(var i=0;i<420;i++){var v=new THREE.Vector3((Math.random()-.5)*2,Math.random()*.7+.1,(Math.random()-.5)*2).normalize().multiplyScalar(1000);sp.push(v.x,v.y,v.z);}starGeo.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));
 var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:3,sizeAttenuation:false,transparent:true,opacity:0}));scene.add(stars);
 
 /* ========== ground, hills, water, roads ========== */
-var WORLD=520;
+var WORLD=560;
 var groundMat=mat(0x8ec46a);
 var ground=new THREE.Mesh(new THREE.CircleGeometry(WORLD,48),groundMat);ground.rotation.x=-Math.PI/2;scene.add(ground);
-// gentle hills
-(function(){var hm=mat(0x83bb61);for(var i=0;i<10;i++){var a=Math.random()*TAU,r=200+Math.random()*260;var h=new THREE.Mesh(new THREE.SphereGeometry(30+Math.random()*50,12,8),hm);h.scale.y=0.18+Math.random()*0.12;h.position.set(Math.cos(a)*r,-2,Math.sin(a)*r);scene.add(h);} })();
-// pond (center park)
+(function(){var hm=mat(0x83bb61);for(var i=0;i<12;i++){var a=Math.random()*TAU,r=240+Math.random()*280;var h=new THREE.Mesh(new THREE.SphereGeometry(34+Math.random()*54,12,8),hm);h.scale.y=0.18+Math.random()*0.12;h.position.set(Math.cos(a)*r,-2,Math.sin(a)*r);scene.add(h);} })();
+// central park pond
 var waterMat=new THREE.MeshMatcapMaterial({color:0x5fc7e6,matcap:MC.day,transparent:true,opacity:0.9});matcapMats.push(waterMat);
-var pond=new THREE.Mesh(new THREE.CircleGeometry(46,40),waterMat);pond.rotation.x=-Math.PI/2;pond.position.set(10,0.4,40);scene.add(pond);
+var pond=new THREE.Mesh(new THREE.CircleGeometry(40,40),waterMat);pond.rotation.x=-Math.PI/2;pond.position.set(0,0.4,40);scene.add(pond);
 (function(){var g=pond.geometry;var pos=g.attributes.position;var base=[];for(var i=0;i<pos.count;i++)base.push(pos.getZ(i));updatables.push(function(t){for(var i=0;i<pos.count;i++){pos.setZ(i,base[i]+Math.sin(t*2+i)*0.4);}pos.needsUpdate=true;});})();
-// bigger lakes out in the landscape
-var LAKES=[[-185,145,72],[200,-60,58],[150,175,46]];
+// lakes out in the landscape
+var LAKES=[[-320,60,54],[320,30,50],[60,300,46]];
 function inLake(x,z){for(var i=0;i<LAKES.length;i++){var L=LAKES[i];if(Math.hypot(x-L[0],z-L[1])<L[2]+8)return true;}return false;}
 (function(){var lakeMat=new THREE.MeshMatcapMaterial({color:0x4fb8de,matcap:MC.day,transparent:true,opacity:0.92});matcapMats.push(lakeMat);
   for(var i=0;i<LAKES.length;i++){var L=LAKES[i];
@@ -291,14 +342,14 @@ function inLake(x,z){for(var i=0;i<LAKES.length;i++){var L=LAKES[i];if(Math.hypo
     (function(pos,base,off){updatables.push(function(t){for(var j=0;j<pos.count;j++)pos.setZ(j,base[j]+Math.sin(t*1.6+j+off)*0.5);pos.needsUpdate=true;});})(pos,base,i*2);
   }
 })();
-// roads: ring + spokes (dark plane strips)
+// roads: hub to each world + to intro & contact
 var roadMat=mat(0x6b7280); roadMat.color.offsetHSL(0,-0.1,0);
 (function(){
-  // ring road
-  var ringR=150, seg=64, rw=12;
-  var ro=new THREE.RingGeometry(ringR-rw/2,ringR+rw/2,seg);var rm=new THREE.Mesh(ro,roadMat);rm.rotation.x=-Math.PI/2;rm.position.y=0.15;scene.add(rm);
-  // spokes to each zone
-  for(var k in ZPOS){var p=ZPOS[k];var ang=Math.atan2(p[1],p[0]);var len=Math.hypot(p[0],p[1]);var s=new THREE.Mesh(new THREE.PlaneGeometry(len,10),roadMat);s.rotation.x=-Math.PI/2;s.rotation.z=-ang;s.position.set(p[0]/2,0.15,p[1]/2);scene.add(s);}
+  var targets=[WORLDS.cyber.c,WORLDS.cine.c,WORLDS.drone.c,ZPOS.intro,ZPOS.contact];
+  for(var i=0;i<targets.length;i++){var p=targets[i];var ang=Math.atan2(p[1],p[0]);var len=Math.hypot(p[0],p[1]);
+    var s=new THREE.Mesh(new THREE.PlaneGeometry(len+30,13),roadMat);s.rotation.x=-Math.PI/2;s.rotation.z=-ang;s.position.set(p[0]/2,0.15,p[1]/2);scene.add(s);}
+  // ring road for the checkpoint loop
+  var ro=new THREE.RingGeometry(150-6,150+6,64);var rm=new THREE.Mesh(ro,roadMat);rm.rotation.x=-Math.PI/2;rm.position.y=0.14;scene.add(rm);
 })();
 
 /* ========== reusable geometries ========== */
@@ -322,37 +373,29 @@ function addWindows(parent,w,h,d,rows,cols){
   }
 }
 function building(opt){
-  // opt:{w,d,h,color,roof:'flat'|'pitch'|'pyr'|'dome',rows,cols}
   var g=new THREE.Group();
   var bodyMat=mat(opt.color);
   var body=new THREE.Mesh(GEO.box,bodyMat);body.scale.set(opt.w,opt.h,opt.d);body.position.y=opt.h/2;g.add(body);
-  // base trim
   var trim=new THREE.Mesh(GEO.box,mat(0xf0efe6));trim.scale.set(opt.w*1.04,1.2,opt.d*1.04);trim.position.y=0.6;g.add(trim);
-  // roof
   var rf=opt.roof||"flat", rc=opt.roofColor||0xb85c4a;
-  if(rf==="pitch"){var p=new THREE.Mesh(GEO.prism,mat(rc));p.scale.set(opt.w*0.78,opt.d*1.06,opt.w*0.78);p.rotation.y=Math.PI/2;p.rotation.z=0;p.position.y=opt.h+opt.w*0.28;g.add(p);}
+  if(rf==="pitch"){var p=new THREE.Mesh(GEO.prism,mat(rc));p.scale.set(opt.w*0.78,opt.d*1.06,opt.w*0.78);p.rotation.y=Math.PI/2;p.position.y=opt.h+opt.w*0.28;g.add(p);}
   else if(rf==="pyr"){var p=new THREE.Mesh(GEO.pyr,mat(rc));p.scale.set(opt.w*1.0,opt.w*0.7,opt.d*1.0);p.position.y=opt.h+opt.w*0.28;g.add(p);}
   else if(rf==="dome"){var p=new THREE.Mesh(GEO.sph,mat(rc));p.scale.set(opt.w*0.6,opt.w*0.5,opt.d*0.6);p.position.y=opt.h;g.add(p);}
-  else {var cap=new THREE.Mesh(GEO.box,mat(rc));cap.scale.set(opt.w*1.08,1.4,opt.d*1.08);cap.position.y=opt.h+0.5;g.add(cap);
-        var chim=new THREE.Mesh(GEO.box,mat(0xd96b74));chim.scale.set(2,4,2);chim.position.set(opt.w*0.3,opt.h+3,opt.d*0.2);g.add(chim);}
-  // windows
+  else {var cap=new THREE.Mesh(GEO.box,mat(rc));cap.scale.set(opt.w*1.08,1.4,opt.d*1.08);cap.position.y=opt.h+0.5;g.add(cap);}
   addWindows(g,opt.w,opt.h,opt.d,opt.rows||Math.max(2,Math.round(opt.h/10)),opt.cols||2);
-  // door
   var door=new THREE.Mesh(GEO.box,mat(0x6a4a3a));door.scale.set(Math.min(4,opt.w*0.28),5.2,0.4);door.position.set(0,2.6,opt.d/2+0.1);g.add(door);
   return g;
 }
 function placeBuilding(x,z,opt){var b=building(opt);b.position.set(x,0,z);b.rotation.y=Math.round(Math.random()*4)*Math.PI/2;scene.add(b);return b;}
 
-/* scatter a town between zones, avoiding center pond and zone cores */
-var bInfos=[]; // for collision/minimap {x,z,w,d,h}
+var bInfos=[];
+function nearZone(x,z,min){for(var k in ZPOS){if(Math.hypot(x-ZPOS[k][0],z-ZPOS[k][1])<min)return true;}return false;}
 function townFill(){
-  for(var i=0;i<70;i++){
-    var a=Math.random()*TAU, r=40+Math.random()*(WORLD*0.78);
+  for(var i=0;i<52;i++){
+    var a=Math.random()*TAU, r=60+Math.random()*(WORLD*0.78);
     var x=Math.cos(a)*r, z=Math.sin(a)*r;
-    if(Math.hypot(x-10,z-40)<64||inLake(x,z))continue; // pond/park/lakes
-    var tooNear=false;for(var k in ZPOS){if(Math.hypot(x-ZPOS[k][0],z-ZPOS[k][1])<26)tooNear=true;}
-    if(tooNear)continue;
-    var w=12+Math.random()*12, d=12+Math.random()*12, h=10+Math.random()*Math.random()*70;
+    if(Math.hypot(x,z-40)<58||inLake(x,z)||nearZone(x,z,54))continue;
+    var w=12+Math.random()*12, d=12+Math.random()*12, h=10+Math.random()*Math.random()*64;
     var roof= h>42?"flat":(["pitch","pyr","dome","flat"][Math.floor(Math.random()*4)]);
     var col=palettes[Math.floor(Math.random()*palettes.length)];
     placeBuilding(x,z,{w:w,d:d,h:h,color:col,roof:roof,roofColor:[0xb85c4a,0x5a6e8c,0x6a8f5a,0xcf8a3a][Math.floor(Math.random()*4)]});
@@ -360,7 +403,7 @@ function townFill(){
   }
 }
 
-/* ========== trees & bushes (instanced + sway) ========== */
+/* ========== trees & bushes ========== */
 function scatterNature(){
   var N=150;
   var trunkMat=mat(0x8a5a3c);
@@ -372,182 +415,206 @@ function scatterNature(){
   var canopy=new THREE.InstancedMesh(GEO.cone,canopyMat,N*2);
   var m=new THREE.Matrix4(),col=new THREE.Color(),ci=0,ti=0;
   for(var i=0;i<N;i++){
-    var a=Math.random()*TAU,r=30+Math.random()*(WORLD*0.82);var x=Math.cos(a)*r,z=Math.sin(a)*r;
-    // avoid inside pond
-    if(Math.hypot(x-10,z-40)<48||inLake(x,z)){i--;continue;}
+    var a=Math.random()*TAU,r=40+Math.random()*(WORLD*0.84);var x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(Math.hypot(x,z-40)<46||inLake(x,z)||nearZone(x,z,48)){i--;continue;}
     var s=2+Math.random()*2.4;
     m.makeScale(0.8*s,5*s,0.8*s);m.setPosition(x,2.5*s,z);trunk.setMatrixAt(ti++,m);
-    // two cones stacked
     m.makeScale(5*s,7*s,5*s);m.setPosition(x,7*s,z);canopy.setMatrixAt(ci,m);col.setHex(0x5fae4e).offsetHSL(0,0,(Math.random()-.5)*0.08);canopy.setColorAt(ci,col);ci++;
     m.makeScale(3.6*s,5*s,3.6*s);m.setPosition(x,11*s,z);canopy.setMatrixAt(ci,m);canopy.setColorAt(ci,col);ci++;
   }
   trunk.count=ti;canopy.count=ci;trunk.instanceMatrix.needsUpdate=true;canopy.instanceMatrix.needsUpdate=true;if(canopy.instanceColor)canopy.instanceColor.needsUpdate=true;
   scene.add(trunk);scene.add(canopy);
-  // bushes
   var bush=new THREE.InstancedMesh(GEO.sph,mat(0x6cbf57),90);var bi=0;
-  for(var i=0;i<90;i++){var a=Math.random()*TAU,r=30+Math.random()*(WORLD*0.8);var x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x-10,z-40)<48||inLake(x,z)){i--;continue;}var s=2+Math.random()*2;m.makeScale(s,s*0.8,s);m.setPosition(x,s*0.6,z);bush.setMatrixAt(bi++,m);}
+  for(var i=0;i<90;i++){var a=Math.random()*TAU,r=40+Math.random()*(WORLD*0.82);var x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x,z-40)<46||inLake(x,z)||nearZone(x,z,40)){i--;continue;}var s=2+Math.random()*2;m.makeScale(s,s*0.8,s);m.setPosition(x,s*0.6,z);bush.setMatrixAt(bi++,m);}
   bush.count=bi;bush.instanceMatrix.needsUpdate=true;scene.add(bush);
 }
 
 /* ========== moving life ========== */
 function addLife(){
-  // cars on ring road
   var carCols=[0xd96b74,0x6aa0e0,0xf2c14e,0xf0efe6,0x6ab0a0,0xef8f5a];
   for(var i=0;i<7;i++){
-    var car=new THREE.Group();
-    var body=new THREE.Mesh(GEO.box,mat(carCols[i%carCols.length]));body.scale.set(5,2.4,9);body.position.y=2.2;car.add(body);
-    var cab=new THREE.Mesh(GEO.box,mat(0xbfe3ff));cab.scale.set(4,2,4.5);cab.position.set(0,4,-0.5);car.add(cab);
-    for(var w=0;w<4;w++){var wh=new THREE.Mesh(GEO.cyl,mat(0x222733));wh.scale.set(1.4,1.4,1.0);wh.rotation.z=Math.PI/2;wh.position.set(w<2?-2.4:2.4,1,w%2?3:-3);car.add(wh);}
-    scene.add(car);
-    (function(car,off,dir,rad){updatables.push(function(t){var a=off+t*0.12*dir;var x=Math.cos(a)*rad,z=Math.sin(a)*rad;car.position.set(x,0,z);car.rotation.y=-a+ (dir>0?Math.PI/2:-Math.PI/2);});})(car,Math.random()*TAU,i%2?1:-1,150+(i%2?8:-8));
+    var tcar=new THREE.Group();
+    var body=new THREE.Mesh(GEO.box,mat(carCols[i%carCols.length]));body.scale.set(5,2.4,9);body.position.y=2.2;tcar.add(body);
+    var cab=new THREE.Mesh(GEO.box,mat(0xbfe3ff));cab.scale.set(4,2,4.5);cab.position.set(0,4,-0.5);tcar.add(cab);
+    for(var w=0;w<4;w++){var wh=new THREE.Mesh(GEO.cyl,mat(0x222733));wh.scale.set(1.4,1.4,1.0);wh.rotation.z=Math.PI/2;wh.position.set(w<2?-2.4:2.4,1,w%2?3:-3);tcar.add(wh);}
+    scene.add(tcar);
+    (function(tcar,off,dir,rad){updatables.push(function(t){var a=off+t*0.12*dir;var x=Math.cos(a)*rad,z=Math.sin(a)*rad;tcar.position.set(x,0,z);tcar.rotation.y=-a+(dir>0?Math.PI/2:-Math.PI/2);});})(tcar,Math.random()*TAU,i%2?1:-1,150+(i%2?8:-8));
   }
-  // birds / drones in sky
   for(var i=0;i<6;i++){
     var b=new THREE.Group();var body=new THREE.Mesh(GEO.box,mat(i%2?0x333842:0xf0efe6));body.scale.set(2,0.8,2);b.add(body);
     var wl=new THREE.Mesh(GEO.box,mat(0x555b66));wl.scale.set(5,0.2,1.4);b.add(wl);b.wl=wl;scene.add(b);
-    (function(b,off,rad,hgt,sp){updatables.push(function(t){var a=off+t*sp;b.position.set(Math.cos(a)*rad,hgt+Math.sin(t*1.5+off)*6,Math.sin(a)*rad);b.rotation.y=-a+Math.PI/2;b.wl.rotation.x=Math.sin(t*10+off)*0.5;});})(b,Math.random()*TAU,120+Math.random()*160,70+Math.random()*60,0.1+Math.random()*0.08);
+    (function(b,off,rad,hgt,sp){updatables.push(function(t){var a=off+t*sp;b.position.set(Math.cos(a)*rad,hgt+Math.sin(t*1.5+off)*6,Math.sin(a)*rad);b.rotation.y=-a+Math.PI/2;b.wl.rotation.x=Math.sin(t*10+off)*0.5;});})(b,Math.random()*TAU,140+Math.random()*180,70+Math.random()*60,0.1+Math.random()*0.08);
   }
-  // clouds
   var cloudMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.92});
-  for(var i=0;i<9;i++){
+  for(var i=0;i<10;i++){
     var cl=new THREE.Group();for(var p=0;p<4;p++){var puff=new THREE.Mesh(GEO.sph,cloudMat);var s=10+Math.random()*12;puff.scale.set(s,s*0.7,s);puff.position.set((p-1.5)*10,Math.random()*4,Math.random()*6);cl.add(puff);}
-    cl.position.set((Math.random()-.5)*900,150+Math.random()*120,(Math.random()-.5)*900);scene.add(cl);
-    (function(cl,sp){updatables.push(function(t,dt){cl.position.x+=sp*dt*6;if(cl.position.x>520)cl.position.x=-520;});})(cl,0.5+Math.random());
+    cl.position.set((Math.random()-.5)*1000,160+Math.random()*120,(Math.random()-.5)*1000);scene.add(cl);
+    (function(cl,sp){updatables.push(function(t,dt){cl.position.x+=sp*dt*6;if(cl.position.x>560)cl.position.x=-560;});})(cl,0.5+Math.random());
   }
-  // balloons near park
   for(var i=0;i<7;i++){
-    var bl=new THREE.Group();var ball=new THREE.Mesh(GEO.sph,mat(palettes[i%palettes.length]));ball.scale.set(4,5,4);ball.position.y=0;bl.add(ball);
-    var str=new THREE.Mesh(GEO.cyl,mat(0x888));str.scale.set(0.1,10,0.1);str.position.y=-7;bl.add(str);
-    var a=Math.random()*TAU,r=20+Math.random()*30;bl.position.set(10+Math.cos(a)*r,34,40+Math.sin(a)*r);scene.add(bl);
+    var bl=new THREE.Group();var ball=new THREE.Mesh(GEO.sph,mat(palettes[i%palettes.length]));ball.scale.set(4,5,4);bl.add(ball);
+    var str=new THREE.Mesh(GEO.cyl,mat(0x888888));str.scale.set(0.1,10,0.1);str.position.y=-7;bl.add(str);
+    var a=Math.random()*TAU,r=20+Math.random()*30;bl.position.set(Math.cos(a)*r,34,40+Math.sin(a)*r);scene.add(bl);
     (function(bl,off){updatables.push(function(t){bl.position.y=34+Math.sin(t*0.8+off)*4;bl.rotation.y=Math.sin(t*0.4+off)*0.3;});})(bl,Math.random()*TAU);
   }
-  // ferris wheel (park)
-  (function(){var wheel=new THREE.Group();var col=mat(0xef8f5a);
-    var rim1=new THREE.Mesh(GEO.tor,col);rim1.scale.set(22,22,1);wheel.add(rim1);
-    var rim2=rim1.clone();rim2.scale.set(22,22,1);rim2.position.z=4;wheel.add(rim2);
-    for(var s=0;s<12;s++){var a=s/12*TAU;var spoke=new THREE.Mesh(GEO.box,col);spoke.scale.set(0.5,44,0.5);spoke.rotation.z=a;spoke.position.z=2;wheel.add(spoke);
-      var cab=new THREE.Mesh(GEO.box,mat(palettes[s%palettes.length]));cab.scale.set(4,4,4);cab.userData.a=a;wheel.add(cab);cab.userData.ref=cab;}
-    var grp=new THREE.Group();grp.add(wheel);grp.position.set(-70,24,80);grp.rotation.y=0.5;scene.add(grp);
-    var legMat=mat(0xf0efe6);var l1=new THREE.Mesh(GEO.box,legMat);l1.scale.set(2,34,2);l1.position.set(-70-10,17,80);scene.add(l1);var l2=l1.clone();l2.position.x=-70+10;scene.add(l2);
-    updatables.push(function(t){wheel.rotation.z=t*0.25;wheel.children.forEach(function(ch){if(ch.userData&&ch.userData.ref){ch.position.set(Math.cos(ch.userData.a+t*0.25)*22,Math.sin(ch.userData.a+t*0.25)*22,2);ch.rotation.z=-(t*0.25);}});});
-  })();
-  // windmill (edge)
-  (function(){var g=new THREE.Group();var tower=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));tower.scale.set(4,40,4);tower.position.y=20;g.add(tower);
-    var hub=new THREE.Group();hub.position.set(0,40,4);for(var b=0;b<4;b++){var bl=new THREE.Mesh(GEO.box,mat(0xd96b74));bl.scale.set(3,22,0.6);bl.position.y=11;bl.rotation.z=b*Math.PI/2;var h2=new THREE.Group();h2.add(bl);hub.add(h2);h2.rotation.z=b*Math.PI/2;}
-    g.add(hub);g.position.set(170,0,-40);scene.add(g);updatables.push(function(t){hub.rotation.z=t*0.6;});})();
-  // fountain particles (park center)
-  (function(){var N=140;var geo=new THREE.BufferGeometry();var pos=new Float32Array(N*3);var vel=[];for(var i=0;i<N;i++){vel.push({x:(Math.random()-.5)*4,y:6+Math.random()*8,z:(Math.random()-.5)*4,life:Math.random()*2});pos[i*3]=10;pos[i*3+1]=2;pos[i*3+2]=40;}
+  // fountain in park
+  (function(){var N=140;var geo=new THREE.BufferGeometry();var pos=new Float32Array(N*3);var vel=[];for(var i=0;i<N;i++){vel.push({x:(Math.random()-.5)*4,y:6+Math.random()*8,z:(Math.random()-.5)*4,life:Math.random()*2});pos[i*3]=0;pos[i*3+1]=2;pos[i*3+2]=40;}
     geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
     var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0x9fe0f2,size:1.6,transparent:true,opacity:0.9}));scene.add(pts);
-    var base=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));base.scale.set(7,3,7);base.position.set(10,1.5,40);scene.add(base);
-    updatables.push(function(t,dt){var p=geo.attributes.position;for(var i=0;i<N;i++){var v=vel[i];v.life-=dt;if(v.life<=0||p.getY(i)<2){p.setXYZ(i,10,3,40);v.x=(Math.random()-.5)*4;v.y=6+Math.random()*8;v.z=(Math.random()-.5)*4;v.life=1+Math.random();}else{v.y-=18*dt;p.setXYZ(i,p.getX(i)+v.x*dt,p.getY(i)+v.y*dt,p.getZ(i)+v.z*dt);}}p.needsUpdate=true;});
+    var base=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));base.scale.set(7,3,7);base.position.set(0,1.5,40);scene.add(base);
+    updatables.push(function(t,dt){var p=geo.attributes.position;for(var i=0;i<N;i++){var v=vel[i];v.life-=dt;if(v.life<=0||p.getY(i)<2){p.setXYZ(i,0,3,40);v.x=(Math.random()-.5)*4;v.y=6+Math.random()*8;v.z=(Math.random()-.5)*4;v.life=1+Math.random();}else{v.y-=18*dt;p.setXYZ(i,p.getX(i)+v.x*dt,p.getY(i)+v.y*dt,p.getZ(i)+v.z*dt);}}p.needsUpdate=true;});
   })();
 }
 
-/* ========== district landmarks + zone beacons ========== */
+/* ========== themed display textures ========== */
+function makeDash(){var c=document.createElement("canvas");c.width=512;c.height=288;var g=c.getContext("2d");
+  g.fillStyle="#0a1222";g.fillRect(0,0,512,288);
+  g.fillStyle="#2f6bff";g.fillRect(0,0,512,30);g.fillStyle="#dbe9ff";g.font="700 15px monospace";g.textAlign="left";g.fillText("SOC MONITOR · LIVE (simulated)",12,20);
+  for(var i=0;i<10;i++){var h=18+Math.abs(Math.sin(i*1.7))*120;g.fillStyle=i%3?"#19b6c9":"#f2c14e";g.fillRect(18+i*24,250-h,16,h);}
+  g.font="12px monospace";var logs=["alert  failed logins x7  10.0.0.5","ok     NIST 800-53 AC-7 pass","warn   phishing URL blocked","ok     cowrie honeypot hit","alert  port scan 445/tcp"];
+  var cols=["#ff7a6d","#9fe0b0","#f2d079","#9fe0b0","#ff7a6d"];
+  for(var i=0;i<logs.length;i++){g.fillStyle=cols[i];g.fillText(logs[i],276,62+i*20);}
+  g.beginPath();g.arc(372,205,30,0,TAU);g.fillStyle="#1d2b4a";g.fill();g.strokeStyle="#57c88a";g.lineWidth=5;g.beginPath();g.arc(372,205,30,-1.2,1.1);g.stroke();
+  g.fillStyle="#cfe3ff";g.font="700 13px monospace";g.textAlign="center";g.fillText("RISK",372,201);g.fillText("LOW",372,218);
+  return new THREE.CanvasTexture(c);
+}
+function makeFilm(){var c=document.createElement("canvas");c.width=512;c.height=288;var g=c.getContext("2d");
+  g.fillStyle="#0a0d14";g.fillRect(0,0,512,288);
+  g.fillStyle="#000";g.fillRect(0,0,512,30);g.fillRect(0,258,512,30);
+  g.fillStyle="#e8903a";for(var i=0;i<12;i++){g.fillRect(10+i*42,8,20,14);g.fillRect(10+i*42,266,20,14);}
+  g.fillStyle="#f0efe6";g.font="700 42px -apple-system,Segoe UI,Roboto,sans-serif";g.textAlign="center";g.fillText("SHOWREEL",256,138);
+  g.fillStyle="#9fb0c8";g.font="500 21px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText("film & photography — coming soon",256,176);
+  return new THREE.CanvasTexture(c);
+}
+function heroDrone(){var d=new THREE.Group();var dark=mat(0x2a2f3b),acc=mat(0x37c88a);
+  var b=new THREE.Mesh(GEO.box,dark);b.scale.set(3.2,1,3.2);d.add(b);
+  var t=new THREE.Mesh(GEO.box,acc);t.scale.set(2,0.7,2);t.position.y=0.7;d.add(t);
+  var P=[[1,1],[-1,1],[1,-1],[-1,-1]];for(var i=0;i<4;i++){var arm=new THREE.Mesh(GEO.box,dark);arm.scale.set(0.5,0.3,4.6);arm.position.set(P[i][0]*1.4,0,P[i][1]*1.4);arm.rotation.y=(P[i][0]*P[i][1]>0?1:-1)*Math.PI/4;d.add(arm);
+    var rot=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({color:0xdfe8f5,transparent:true,opacity:0.5}));rot.scale.set(5,0.1,0.5);rot.position.set(P[i][0]*2.6,0.45,P[i][1]*2.6);d.add(rot);}
+  return d;}
+
+/* ========== zone landmarks (themed per world) ========== */
 var zones=[];
 function makeLabel(text,color){
-  var c=document.createElement("canvas");c.width=256;c.height=72;var g=c.getContext("2d");
-  g.fillStyle="rgba(10,18,34,.86)";rr(g,2,2,252,68,16);g.fill();g.strokeStyle=color;g.lineWidth=3;rr(g,2,2,252,68,16);g.stroke();
-  g.fillStyle="#fff";g.font="600 34px -apple-system,Segoe UI,Roboto,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(text,128,40);
-  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(30,8.4,1);return sp;
+  var c=document.createElement("canvas");c.width=288;c.height=72;var g=c.getContext("2d");
+  g.fillStyle="rgba(10,18,34,.86)";rr(g,2,2,284,68,16);g.fill();g.strokeStyle=color;g.lineWidth=3;rr(g,2,2,284,68,16);g.stroke();
+  g.fillStyle="#fff";g.font="600 32px -apple-system,Segoe UI,Roboto,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(text,144,40);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(34,8.6,1);return sp;
 }
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function landmark(key){
-  var p=ZPOS[key], color=SECTIONS[key].color, c3=new THREE.Color(color);
-  var g=new THREE.Group();g.position.set(p[0],0,p[1]);
-  var top=46;
-  if(key==="about"){ // cozy house + garden
-    var h=building({w:20,d:18,h:16,color:0xf2c14e,roof:"pitch",roofColor:0xb85c4a,rows:2,cols:2});g.add(h);
-    var fence=mat(0xf0efe6);for(var i=0;i<10;i++){var f=new THREE.Mesh(GEO.box,fence);f.scale.set(1,4,1);f.position.set(-16+i*3.6,2,14);g.add(f);} top=30;
-  } else if(key==="projects"){ // tech vault + modern towers
-    var vault=new THREE.Mesh(GEO.box,mat(0x2b3a63));vault.scale.set(20,16,20);vault.position.y=8;g.add(vault);
-    var glow=new THREE.Mesh(GEO.tor,new THREE.MeshBasicMaterial({color:color}));glow.scale.set(9,9,1);glow.position.set(0,8,10.2);g.add(glow);
-    var t1=building({w:12,d:12,h:44,color:0x6aa0e0,roof:"flat",rows:6,cols:2});t1.position.set(20,0,-6);g.add(t1);
-    var dish=new THREE.Mesh(GEO.sph,mat(0xf0efe6));dish.scale.set(6,2,6);dish.position.set(-18,22,0);dish.rotation.x=0.6;g.add(dish);top=40;
-  } else if(key==="experience"){ // downtown cluster
-    for(var i=0;i<4;i++){var t=building({w:12+i,d:12,h:40+i*10,color:palettes[i],roof:"flat",rows:6,cols:2});t.position.set((i-1.5)*16,0,(i%2?12:-8));g.add(t);} top=78;
-  } else if(key==="certs"){ // plaza monument + banners
-    var ped=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));ped.scale.set(10,10,10);ped.position.y=5;g.add(ped);
-    var trophy=new THREE.Mesh(GEO.cone,new THREE.MeshBasicMaterial({color:0xf2c14e}));trophy.scale.set(7,16,7);trophy.position.y=18;g.add(trophy);
-    for(var i=0;i<4;i++){var a=i/4*TAU;var pil=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));pil.scale.set(2,24,2);pil.position.set(Math.cos(a)*18,12,Math.sin(a)*18);g.add(pil);} top=40;
-  } else { // contact: comms tower + helipad + mailbox
-    var tw=new THREE.Mesh(GEO.cyl,mat(0xd96b74));tw.scale.set(5,56,5);tw.position.y=28;g.add(tw);
-    var beaconLight=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:0xff5a4d}));beaconLight.scale.set(3,3,3);beaconLight.position.y=58;g.add(beaconLight);g.blink=beaconLight;
-    var pad=new THREE.Mesh(GEO.cyl,mat(0x333842));pad.scale.set(16,0.6,16);pad.position.set(22,0.4,0);g.add(pad);
-    var hmesh=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({color:0xffffff}));hmesh.scale.set(8,0.3,2);hmesh.position.set(22,0.8,0);g.add(hmesh);
-    var mb=new THREE.Mesh(GEO.box,mat(0x5390d9));mb.scale.set(6,8,10);mb.position.set(-18,4,8);g.add(mb);top=66;
+  var s=SECTIONS[key], p=ZPOS[key], color=s.color, w=s.world;
+  var g=new THREE.Group();g.position.set(p[0],0,p[1]);var top=42;
+  if(key==="intro"){
+    var base=new THREE.Mesh(GEO.box,mat(0xf0efe6));base.scale.set(30,6,12);base.position.y=3;g.add(base);
+    var mono=new THREE.Mesh(GEO.box,mat(0x19b6c9));mono.scale.set(22,16,3);mono.position.y=14;g.add(mono);
+    var rkC=document.createElement("canvas");rkC.width=rkC.height=128;var rg=rkC.getContext("2d");rg.fillStyle="#0e1526";rg.fillRect(0,0,128,128);rg.fillStyle="#7fe0ef";rg.font="700 72px -apple-system,Segoe UI,Roboto,sans-serif";rg.textAlign="center";rg.textBaseline="middle";rg.fillText("RK",64,70);
+    var rkM=new THREE.Mesh(GEO.win,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(rkC),transparent:true}));rkM.scale.set(13,13,1);rkM.position.set(0,14,1.7);g.add(rkM);
+    bInfos.push({x:p[0],z:p[1],w:30,d:12,h:6});top=28;
+  } else if(w==="cyber"){
+    if(key==="cyber_dss"){
+      var wall=new THREE.Mesh(GEO.box,mat(0x16233f));wall.scale.set(42,24,3);wall.position.set(0,14,0);g.add(wall);
+      var screen=new THREE.Mesh(GEO.win,new THREE.MeshBasicMaterial({map:makeDash(),transparent:true}));screen.scale.set(38,20,1);screen.position.set(0,14,1.9);g.add(screen);
+      bInfos.push({x:p[0],z:p[1],w:42,d:4,h:24});top=32;
+    } else if(key==="cyber_lab"){
+      for(var i=0;i<4;i++){var rk=new THREE.Mesh(GEO.box,mat(0x23303f));rk.scale.set(6,18,8);rk.position.set((i-1.5)*8,9,0);g.add(rk);
+        for(var j=0;j<5;j++){var led=new THREE.Mesh(GEO.win,new THREE.MeshBasicMaterial({color:j%2?0x57c88a:0x19b6c9}));led.scale.set(4,0.8,1);led.position.set((i-1.5)*8,4+j*3,4.1);g.add(led);}}
+      bInfos.push({x:p[0],z:p[1],w:34,d:10,h:18});top=26;
+    } else if(key==="cyber_projects"){
+      var vault=new THREE.Mesh(GEO.box,mat(0x1e2b52));vault.scale.set(20,16,20);vault.position.y=8;g.add(vault);
+      var glow=new THREE.Mesh(GEO.tor,new THREE.MeshBasicMaterial({color:color}));glow.scale.set(8,8,1);glow.position.set(0,8,10.2);g.add(glow);
+      var t1=building({w:12,d:12,h:40,color:0x3f6bd6,roof:"flat",rows:6,cols:2});t1.position.set(18,0,-8);g.add(t1);
+      bInfos.push({x:p[0],z:p[1],w:22,d:22,h:16});top=40;
+    } else {
+      var ped=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));ped.scale.set(8,10,8);ped.position.y=5;g.add(ped);
+      var shield=new THREE.Mesh(GEO.prism,new THREE.MeshBasicMaterial({color:color}));shield.scale.set(10,14,3);shield.rotation.y=Math.PI/2;shield.position.y=16;g.add(shield);top=30;
+    }
+  } else if(w==="cine"){
+    if(key==="cine_work"){
+      var leg=mat(0x23303f);for(var i=0;i<3;i++){var a=i/3*TAU;var l=new THREE.Mesh(GEO.cyl,leg);l.scale.set(1,22,1);l.position.set(Math.cos(a)*5,11,Math.sin(a)*5);l.rotation.x=0.12*Math.cos(a);l.rotation.z=-0.12*Math.sin(a);g.add(l);}
+      var cbody=new THREE.Mesh(GEO.box,mat(0x2a2f3b));cbody.scale.set(12,10,16);cbody.position.y=28;g.add(cbody);
+      var lens=new THREE.Mesh(GEO.cyl,mat(0x111318));lens.scale.set(4,5,4);lens.rotation.x=Math.PI/2;lens.position.set(0,28,10);g.add(lens);
+      var reel=new THREE.Mesh(GEO.cyl,mat(color));reel.scale.set(5,1.4,5);reel.position.set(0,35,-2);g.add(reel);
+      var reel2=reel.clone();reel2.position.set(7,35,-2);g.add(reel2);top=44;
+    } else {
+      var scr=new THREE.Mesh(GEO.box,mat(0x111318));scr.scale.set(36,20,2);scr.position.y=13;g.add(scr);
+      var film=new THREE.Mesh(GEO.win,new THREE.MeshBasicMaterial({map:makeFilm(),transparent:true}));film.scale.set(32,16,1);film.position.set(0,13,1.4);g.add(film);
+      [-25,25].forEach(function(x){var sb=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({color:0xfff2c0}));sb.scale.set(6,8,1);sb.position.set(x,16,6);sb.rotation.y=x<0?-0.5:0.5;g.add(sb);});
+      bInfos.push({x:p[0],z:p[1],w:36,d:4,h:20});top=32;
+    }
+  } else if(w==="drone"){
+    if(key==="drone_build"){
+      var stand=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));stand.scale.set(3,14,3);stand.position.y=7;g.add(stand);
+      var hd=heroDrone();hd.position.y=20;hd.scale.set(3,3,3);g.add(hd);
+      updatables.push(function(t){hd.rotation.y=t*0.5;hd.position.y=20+Math.sin(t*1.5)*1.2;});top=30;
+    } else {
+      var bench=new THREE.Mesh(GEO.box,mat(0x6a4a3a));bench.scale.set(22,8,10);bench.position.y=4;g.add(bench);
+      var pc=new THREE.Mesh(GEO.box,mat(0x23303f));pc.scale.set(6,8,2);pc.position.set(-6,10,0);g.add(pc);
+      var mon=new THREE.Mesh(GEO.win,new THREE.MeshBasicMaterial({color:0x37c88a}));mon.scale.set(8,5,1);mon.position.set(4,11,1.2);g.add(mon);
+      bInfos.push({x:p[0],z:p[1],w:22,d:10,h:8});top=22;
+    }
+  } else {
+    var tw=new THREE.Mesh(GEO.cyl,mat(0x5390d9));tw.scale.set(5,52,5);tw.position.y=26;g.add(tw);
+    var bl=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:0xff5a4d}));bl.scale.set(3,3,3);bl.position.y=54;g.add(bl);g.blink=bl;
+    var mb=new THREE.Mesh(GEO.box,mat(0x5390d9));mb.scale.set(6,8,10);mb.position.set(-14,4,8);g.add(mb);top=60;
   }
-  // beacon column + ring + label (fly-to target)
-  var col2=new THREE.Mesh(new THREE.CylinderGeometry(13,13,38,24,1,true),new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:0.14,side:THREE.DoubleSide}));col2.position.y=top+14;g.add(col2);
-  var ring=new THREE.Mesh(GEO.tor,new THREE.MeshBasicMaterial({color:color}));ring.scale.set(14,14,1);ring.position.y=top+14;ring.rotation.x=Math.PI/2;g.add(ring);
-  var core=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:color}));core.scale.set(3,3,3);core.position.y=top+14;g.add(core);
-  var lab=makeLabel(SECTIONS[key].t,color);lab.position.y=top+32;g.add(lab);
+  var ring=new THREE.Mesh(GEO.tor,new THREE.MeshBasicMaterial({color:color}));ring.scale.set(10,10,1);ring.position.y=top+10;ring.rotation.x=Math.PI/2;g.add(ring);
+  var core=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:color}));core.scale.set(2.4,2.4,2.4);core.position.y=top+10;g.add(core);
+  var lab=makeLabel(s.t,color);lab.position.y=top+24;g.add(lab);
   scene.add(g);
-  zones.push({key:key,x:p[0],z:p[1],y:top+14,color:color,ring:ring,core:core,group:g});
+  zones.push({key:key,x:p[0],z:p[1],y:top+10,color:color,ring:ring,core:core,group:g,world:w});
 }
 
-/* ========== checkpoint gates (drive through) ========== */
+/* ========== world gateway signs ========== */
+function addWorldGates(){
+  for(var k in WORLDS){var W=WORLDS[k];var c=W.c;var ux=-c[0],uz=-c[1],ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
+    var gx=c[0]+ux*70,gz=c[1]+uz*70;var hex="#"+("000000"+W.color.toString(16)).slice(-6);
+    [-28,28].forEach(function(o){var pil=new THREE.Mesh(GEO.cyl,mat(W.color));pil.scale.set(2.4,44,2.4);pil.position.set(gx-uz*o,22,gz+ux*o);scene.add(pil);});
+    var cv=document.createElement("canvas");cv.width=680;cv.height=150;var gg=cv.getContext("2d");
+    gg.fillStyle="#0e1526";rr(gg,0,0,680,150,22);gg.fill();gg.strokeStyle=hex;gg.lineWidth=9;rr(gg,7,7,666,136,17);gg.stroke();
+    gg.fillStyle=hex;gg.font="700 58px -apple-system,Segoe UI,Roboto,sans-serif";gg.textAlign="center";gg.textBaseline="middle";gg.fillText(W.name,340,80);
+    var ban=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));ban.scale.set(60,13,1.2);ban.position.set(gx,44,gz);ban.rotation.y=Math.atan2(ux,uz);scene.add(ban);
+  }
+}
+
+/* ========== checkpoint gates ========== */
 var ringsArr=[],got=0;
 function ringCourse(){
-  var N=14, rad=150; // sit on the ring road
+  var N=12, rad=150;
   for(var i=0;i<N;i++){var a=i/N*TAU;var x=Math.cos(a)*rad,z=Math.sin(a)*rad;
+    if(nearZone(x,z,30))continue;
     var mt=new THREE.MeshBasicMaterial({color:0xf2c14e});
     var r=new THREE.Mesh(GEO.tor,mt);r.scale.set(7,7,2.4);r.position.set(x,8,z);r.rotation.y=a+Math.PI/2;scene.add(r);
     var post=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));post.scale.set(0.7,8,0.7);post.position.set(x,4,z);scene.add(post);
     ringsArr.push({mesh:r,pos:new THREE.Vector3(x,8,z),got:false});
   }
-  $("#rTot").textContent=N;
+  $("#rTot").textContent=ringsArr.length;
 }
 
-/* ========== roadside showcase billboards ========== */
-function addBillboards(){
-  for(var i=0;i<zones.length;i++){(function(zz){
-    var ux=-zz.x,uz=-zz.z,ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
-    var bx=zz.x+ux*34, bz=zz.z+uz*34;
-    var c=document.createElement("canvas");c.width=512;c.height=256;var g=c.getContext("2d");
-    g.fillStyle="#0e1526";rr(g,0,0,512,256,26);g.fill();g.strokeStyle=zz.color;g.lineWidth=9;rr(g,7,7,498,242,22);g.stroke();
-    g.textAlign="center";g.fillStyle=zz.color;g.font="700 70px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText(SECTIONS[zz.key].t,256,112);
-    g.fillStyle="#cfe0f5";g.font="500 30px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText(SECTIONS[zz.key].tag,256,164);
-    g.fillStyle="#8aa0bd";g.font="500 23px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText("drive up to open \u2192",256,212);
-    var board=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
-    board.scale.set(34,17,0.7);board.position.set(bx,23,bz);board.rotation.y=Math.atan2(ux,uz);scene.add(board);
-    [-13,13].forEach(function(o){var post=new THREE.Mesh(GEO.box,mat(0x6a4a3a));post.scale.set(1.5,30,1.5);post.position.set(bx-uz*o,14,bz+ux*o);scene.add(post);});
-  })(zones[i]);}
-}
-
-/* ========== car (original cartoon roadster) ========== */
+/* ========== car ========== */
 var car=new THREE.Group(),wheels=[],frontWheels=[],trail;
 function buildCar(){
   var paint=mat(0x19b6c9), dark=mat(0x23303f);
   var glass=new THREE.MeshMatcapMaterial({color:0x173149,matcap:MC.day});matcapMats.push(glass);
-  // lower skirt + chassis
   var skirt=new THREE.Mesh(GEO.box,dark);skirt.scale.set(5.8,1.4,10.4);skirt.position.y=1.5;car.add(skirt);
   var body=new THREE.Mesh(GEO.box,paint);body.scale.set(5.4,2.0,9.6);body.position.y=2.7;car.add(body);
   var deck=new THREE.Mesh(GEO.box,paint);deck.scale.set(5.0,1.1,6.0);deck.position.set(0,3.8,-0.4);car.add(deck);
-  // nose + hood taper
   var nose=new THREE.Mesh(GEO.box,paint);nose.scale.set(5.0,1.5,2.0);nose.position.set(0,2.6,5.0);car.add(nose);
   var hood=new THREE.Mesh(GEO.box,paint);hood.scale.set(4.6,0.6,3.0);hood.position.set(0,3.5,3.6);car.add(hood);
-  // cabin + glass + roof
   var cab=new THREE.Mesh(GEO.box,glass);cab.scale.set(4.4,2.3,4.6);cab.position.set(0,4.7,-0.6);car.add(cab);
   var roof=new THREE.Mesh(GEO.box,paint);roof.scale.set(4.2,0.7,4.2);roof.position.set(0,6.0,-0.6);car.add(roof);
-  // patrol-style beacon (nods to the security theme)
   var beacon=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:0x7fe0ef}));beacon.scale.set(0.95,0.65,0.95);beacon.position.set(0,6.6,-0.6);car.add(beacon);car.beacon=beacon;
-  // spoiler
   var sp1=new THREE.Mesh(GEO.box,dark);sp1.scale.set(5.0,0.3,1.4);sp1.position.set(0,4.5,-5.1);car.add(sp1);
   [-2.0,2.0].forEach(function(x){var leg=new THREE.Mesh(GEO.box,dark);leg.scale.set(0.4,1.4,0.9);leg.position.set(x,3.9,-4.9);car.add(leg);});
-  // headlights + taillights
   var hlM=new THREE.MeshBasicMaterial({color:0xfff6cf});
   [-1.7,1.7].forEach(function(x){var l=new THREE.Mesh(GEO.sph,hlM);l.scale.set(0.7,0.7,0.5);l.position.set(x,2.7,5.9);car.add(l);});
   var tlM=new THREE.MeshBasicMaterial({color:0xff5a4d});
   [-1.9,1.9].forEach(function(x){var l=new THREE.Mesh(GEO.box,tlM);l.scale.set(0.9,0.7,0.3);l.position.set(x,2.9,-5.0);car.add(l);});
-  // number roundel on each door
   var dc=document.createElement("canvas");dc.width=dc.height=64;var dg=dc.getContext("2d");
   dg.fillStyle="#f0efe6";dg.beginPath();dg.arc(32,32,30,0,TAU);dg.fill();
   dg.fillStyle="#19b6c9";dg.font="700 38px -apple-system,Segoe UI,Roboto,sans-serif";dg.textAlign="center";dg.textBaseline="middle";dg.fillText("01",32,35);
   var dMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(dc),transparent:true});
   [-1,1].forEach(function(s){var pl=new THREE.Mesh(GEO.win,dMat);pl.scale.set(2.3,2.3,1);pl.position.set(s*2.78,3.4,-0.4);pl.rotation.y=s>0?Math.PI/2:-Math.PI/2;car.add(pl);});
-  // wheels (outer=steer, spin=roll)
   var tyreMat=mat(0x1b1f29), hubMat=mat(0xf0efe6);
   var WP=[[-2.7,3.2],[2.7,3.2],[-2.7,-3.5],[2.7,-3.5]];
   for(var i=0;i<4;i++){
@@ -557,25 +624,23 @@ function buildCar(){
     var hub=new THREE.Mesh(GEO.cyl,hubMat);hub.scale.set(0.95,1.4,0.95);hub.rotation.z=Math.PI/2;spin.add(hub);
     car.add(outer);wheels.push({outer:outer,spin:spin});if(i<2)frontWheels.push(outer);
   }
-  car.position.set(10,0,WORLD*0.3);scene.add(car);
-  // ground speed trail
+  car.position.set(0,0,235);scene.add(car);
   var tg=new THREE.BufferGeometry();var tp=new Float32Array(40*3);tg.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));
   trail=new THREE.Line(tg,new THREE.LineBasicMaterial({color:0x7fe0ef,transparent:true,opacity:0.5}));trail.frustumCulled=false;scene.add(trail);trail.pts=[];
 }
 var blob=new THREE.Mesh(new THREE.CircleGeometry(6,22),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:0.26}));blob.rotation.x=-Math.PI/2;
 
 /* ========== build everything ========== */
-townFill();scatterNature();addLife();ZONE_ORDER.forEach(landmark);addBillboards();ringCourse();buildCar();scene.add(blob);
-// merge bInfos with downtown zone (for collision near experience towers handled loosely)
+townFill();scatterNature();addLife();ZONE_ORDER.forEach(landmark);addWorldGates();ringCourse();buildCar();scene.add(blob);
 setWeather("day");
 
 /* ========== weather ========== */
 function setWeather(w){
   weather=w;
   var mc=MC[w];for(var i=0;i<matcapMats.length;i++)matcapMats[i].matcap=mc;
-  if(w==="day"){skyMat.uniforms.top.value.setHex(0x4aa6e8);skyMat.uniforms.bot.value.setHex(0xcfeafd);scene.fog.color.setHex(0xcdeafc);renderer.setClearColor(0xcdeafc);sun.material.color.setHex(0xfff2c0);sun.position.set(-300,260,-400);stars.material.opacity=0;winMat.color.setHex(0xbfe3ff);$("#btnWeather").textContent="☀ Day";}
-  else if(w==="sunset"){skyMat.uniforms.top.value.setHex(0xe87a4a);skyMat.uniforms.bot.value.setHex(0xffd9a0);scene.fog.color.setHex(0xffcf9c);renderer.setClearColor(0xffcf9c);sun.material.color.setHex(0xff9a4a);sun.position.set(-360,120,-300);stars.material.opacity=0;winMat.color.setHex(0xffd98a);$("#btnWeather").textContent="🌇 Sunset";}
-  else {skyMat.uniforms.top.value.setHex(0x0b1430);skyMat.uniforms.bot.value.setHex(0x24335a);scene.fog.color.setHex(0x1a2744);renderer.setClearColor(0x1a2744);sun.material.color.setHex(0xaecbff);sun.position.set(300,220,-360);stars.material.opacity=0.9;winMat.color.setHex(0xffd98a);$("#btnWeather").textContent="🌙 Night";}
+  if(w==="day"){skyMat.uniforms.top.value.setHex(0x4aa6e8);skyMat.uniforms.bot.value.setHex(0xcfeafd);scene.fog.color.setHex(0xcdeafc);renderer.setClearColor(0xcdeafc);sun.material.color.setHex(0xfff2c0);sun.position.set(-340,300,-460);stars.material.opacity=0;winMat.color.setHex(0xbfe3ff);$("#btnWeather").textContent="☀ Day";}
+  else if(w==="sunset"){skyMat.uniforms.top.value.setHex(0xe87a4a);skyMat.uniforms.bot.value.setHex(0xffd9a0);scene.fog.color.setHex(0xffcf9c);renderer.setClearColor(0xffcf9c);sun.material.color.setHex(0xff9a4a);sun.position.set(-400,140,-340);stars.material.opacity=0;winMat.color.setHex(0xffd98a);$("#btnWeather").textContent="🌇 Sunset";}
+  else {skyMat.uniforms.top.value.setHex(0x0b1430);skyMat.uniforms.bot.value.setHex(0x24335a);scene.fog.color.setHex(0x1a2744);renderer.setClearColor(0x1a2744);sun.material.color.setHex(0xaecbff);sun.position.set(340,240,-400);stars.material.opacity=0.9;winMat.color.setHex(0xffd98a);$("#btnWeather").textContent="🌙 Night";}
   skyMat.uniforms.top.value.needsUpdate=true;
 }
 var weather="day";
@@ -589,7 +654,7 @@ function honk(){blip(300,0.18,"square",0.05);setTimeout(function(){blip(235,0.2,
 function chime(){blip(660,0.12,"sine",0.05);setTimeout(function(){blip(880,0.14,"sine",0.045);},100);}
 function collectSfx(){blip(880,0.08,"triangle",0.05);setTimeout(function(){blip(1320,0.09,"triangle",0.04);},55);}
 
-/* ========== confetti bursts ========== */
+/* ========== confetti ========== */
 var bursts=[];
 function burst(pos,color){
   var N=60;var geo=new THREE.BufferGeometry();var arr=new Float32Array(N*3);for(var i=0;i<N;i++){arr[i*3]=pos.x;arr[i*3+1]=pos.y;arr[i*3+2]=pos.z;}
@@ -609,7 +674,7 @@ addEventListener("keydown",function(e){
   if(!state.flying)return;
   if(k==="KeyT")toggleMode();if(k==="KeyV")toggleView();if(k==="KeyM")toggleMenu();if(k==="KeyG")cycleWeather();if(k==="KeyN")toggleSound();if(k==="KeyH")honk();
   keys[k]=true;
-  if(["Space","ShiftLeft","KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyC","KeyQ","KeyE"].indexOf(k)>=0){e.preventDefault();state.autopilot=null;}
+  if(["Space","ShiftLeft","KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","KeyC"].indexOf(k)>=0){e.preventDefault();state.autopilot=null;}
 });
 addEventListener("keyup",function(e){keys[e.code]=false;});
 var tl={x:0,y:0,active:false},tr={x:0,y:0,active:false};
@@ -638,7 +703,7 @@ function update(dt){
     var tg=state.autopilot;var dx=tg.x-p.x,dz=tg.z-p.z;var dist=Math.hypot(dx,dz);
     var tyaw=Math.atan2(dx,dz);var diff=((tyaw-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
     yaw+=Math.max(-2.4*dt,Math.min(2.4*dt,diff));
-    speed=dist>26?46:Math.max(6,dist*0.9);
+    speed=dist>26?52:Math.max(6,dist*0.9);
     if(dist<22){state.autopilot=null;speed=0;openPanel(tg.key);}
     steer+=(0-steer)*0.2;
   } else {
@@ -655,39 +720,39 @@ function update(dt){
   var grip=Math.min(1,Math.abs(speed)/9);
   yaw+=steer*grip*dt*1.9*(speed<0?-1:1);
 
-  // move
   var fx=Math.sin(yaw),fz=Math.cos(yaw);
   p.x+=fx*speed*dt; p.z+=fz*speed*dt;
-  // solid buildings
   var r=4.4;
   if(!state.autopilot)for(var i=0;i<bInfos.length;i++){var b=bInfos[i];var minx=b.x-b.w/2-r,maxx=b.x+b.w/2+r,minz=b.z-b.d/2-r,maxz=b.z+b.d/2+r;
     if(p.x>minx&&p.x<maxx&&p.z>minz&&p.z<maxz){var ddx=Math.min(p.x-minx,maxx-p.x),ddz=Math.min(p.z-minz,maxz-p.z);if(ddx<ddz){p.x=p.x<b.x?minx:maxx;}else{p.z=p.z<b.z?minz:maxz;}speed*=0.25;}}
-  // edge
   var lim=WORLD*0.97, rr0=Math.hypot(p.x,p.z);if(rr0>lim){var a=Math.atan2(p.z,p.x);p.x=Math.cos(a)*lim;p.z=Math.sin(a)*lim;speed*=0.5;}
-  // water: slow down + sit lower
-  var inWater=inLake(p.x,p.z)||Math.hypot(p.x-10,p.z-40)<46;if(inWater)speed*=0.965;
-  // ground + suspension bob + tilt
+  var inWater=inLake(p.x,p.z)||Math.hypot(p.x,p.z-40)<40;if(inWater)speed*=0.965;
   bob+=(((inWater?-0.8:0)+(Math.abs(speed)>2?Math.sin(performance.now()*0.018)*0.16:0))-bob)*0.2;
   p.y=bob;
   carRoll+=(-steer*grip*0.6-carRoll)*0.15;
   carPitch+=((-throttle*0.05+(hand&&Math.abs(speed)>6?0.04:0))-carPitch)*0.1;
   car.rotation.set(carPitch,yaw,carRoll,"YXZ");
-  // wheels
   var rollAmt=speed*dt*0.5;
   for(var i=0;i<wheels.length;i++)wheels[i].spin.rotation.x+=rollAmt;
   for(var i=0;i<frontWheels.length;i++)frontWheels[i].rotation.y=steer*0.45;
-  // trail + shadow
   trail.pts.unshift(p.x,1.0,p.z);if(trail.pts.length>120)trail.pts.length=120;var tp=trail.geometry.attributes.position.array;for(var i=0;i<40;i++){var j=i*3;tp[j]=trail.pts[j]||p.x;tp[j+1]=trail.pts[j+1]||1.0;tp[j+2]=trail.pts[j+2]||p.z;}trail.geometry.attributes.position.needsUpdate=true;trail.material.opacity=Math.min(0.5,Math.abs(speed)/40);
   blob.position.set(p.x,0.25,p.z);
-  // zones (drive up)
   var near=null,nd=1e9;for(var i=0;i<zones.length;i++){var zz=zones[i];zz.ring.rotation.z+=dt*0.8;zz.core.rotation.y+=dt;var dxz=Math.hypot(p.x-zz.x,p.z-zz.z);if(dxz<26&&dxz<nd){nd=dxz;near=zz;}}
   if(near&&!state.autopilot&&state.panel!==near.key)openPanel(near.key);
-  // gates
-  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];if(rr2.got)continue;if(Math.hypot(p.x-rr2.pos.x,p.z-rr2.pos.z)<7.4){rr2.got=true;rr2.mesh.material.color.setHex(0x57c88a);rr2.mesh.material.transparent=true;rr2.mesh.material.opacity=0.5;got++;$("#rNow").textContent=got;collectSfx();burst(rr2.pos.clone(),0xf2c14e);if(got===ringsArr.length){toast("Course complete! \u2726");burst(p.clone(),0x57c88a);}}}
-  // camera
+  updateWorldTag(p);
+  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];if(rr2.got)continue;if(Math.hypot(p.x-rr2.pos.x,p.z-rr2.pos.z)<7.4){rr2.got=true;rr2.mesh.material.color.setHex(0x57c88a);rr2.mesh.material.transparent=true;rr2.mesh.material.opacity=0.5;got++;$("#rNow").textContent=got;collectSfx();burst(rr2.pos.clone(),0xf2c14e);if(got===ringsArr.length){toast("Loop complete! \u2726");burst(p.clone(),0x57c88a);}}}
   if(state.view==="hood"){var off=new THREE.Vector3(fx*2.5,5.0,fz*2.5);camera.position.lerp(p.clone().add(off),0.45);camera.lookAt(p.x+fx*40,p.y+3.5,p.z+fz*40);}
   else {var off=new THREE.Vector3(-fx*27,14,-fz*27);camera.position.lerp(p.clone().add(off),0.12);camera.lookAt(p.x+fx*10,p.y+3,p.z+fz*10);}
   $("#gSpd").textContent=Math.round(Math.abs(speed));$("#gGear").textContent=speed>0.5?"D":(speed<-0.5?"R":"N");$("#pBoost").style.opacity=boost?1:0.4;
+}
+
+/* ========== world tag ========== */
+var curTag="";
+function updateWorldTag(p){
+  var best=null,bd=1e9;
+  for(var k in WORLDS){var c=WORLDS[k].c;var d=Math.hypot(p.x-c[0],p.z-c[1]);if(d<170&&d<bd){bd=d;best=WORLDS[k].name;}}
+  if(!best)best="Entry Plaza";
+  if(best!==curTag){curTag=best;$("#worldTag").textContent=best;}
 }
 
 /* ========== minimap ========== */
@@ -695,8 +760,8 @@ var mapC=$("#map"),mg=mapC.getContext("2d"),MS=mapC.width;
 function drawMap(){mg.clearRect(0,0,MS,MS);var R=WORLD;var s=MS/(R*2);function X(x){return (x+R)*s;}function Z(z){return (z+R)*s;}
   mg.fillStyle="rgba(120,180,120,.14)";mg.beginPath();mg.arc(MS/2,MS/2,MS/2,0,TAU);mg.fill();
   mg.fillStyle="rgba(180,200,220,.4)";for(var i=0;i<bInfos.length;i++){var b=bInfos[i];mg.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*s,b.d*s);}
-  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];mg.beginPath();mg.arc(X(rr2.pos.x),Z(rr2.pos.z),2.5,0,TAU);mg.fillStyle=rr2.got?"rgba(87,200,138,.5)":"#f2c14e";mg.fill();}
-  for(var i=0;i<zones.length;i++){var zz=zones[i];mg.beginPath();mg.arc(X(zz.x),Z(zz.z),7,0,TAU);mg.fillStyle=zz.color;mg.fill();mg.fillStyle="#06101f";mg.font="700 11px sans-serif";mg.textAlign="center";mg.textBaseline="middle";mg.fillText(SECTIONS[zz.key].t[0],X(zz.x),Z(zz.z));}
+  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];mg.beginPath();mg.arc(X(rr2.pos.x),Z(rr2.pos.z),2.2,0,TAU);mg.fillStyle=rr2.got?"rgba(87,200,138,.5)":"#f2c14e";mg.fill();}
+  for(var i=0;i<zones.length;i++){var zz=zones[i];mg.beginPath();mg.arc(X(zz.x),Z(zz.z),6,0,TAU);mg.fillStyle=zz.color;mg.fill();}
   var p=car.position;mg.save();mg.translate(X(p.x),Z(p.z));mg.rotate(yaw);mg.beginPath();mg.moveTo(0,-9);mg.lineTo(6,7);mg.lineTo(0,3);mg.lineTo(-6,7);mg.closePath();mg.fillStyle="#19b6c9";mg.strokeStyle="#fff";mg.lineWidth=1.5;mg.fill();mg.stroke();mg.restore();
 }
 
@@ -704,9 +769,12 @@ function drawMap(){mg.clearRect(0,0,MS,MS);var R=WORLD;var s=MS/(R*2);function X
 function openPanel(key){var s=SECTIONS[key];if(!s)return;var was=state.panel;state.panel=key;$("#paT").textContent=s.t;$("#paTag").textContent=s.tag;$("#paB").innerHTML=s.html;$("#panel").classList.add("on");$("#panel").setAttribute("aria-hidden","false");if(was!==key){chime();}}
 function closePanel(){state.panel=null;$("#panel").classList.remove("on");$("#panel").setAttribute("aria-hidden","true");}
 $("#paX").addEventListener("click",closePanel);
-function buildMenu(){var h="";for(var i=0;i<ZONE_ORDER.length;i++){var k=ZONE_ORDER[i];h+='<button data-k="'+k+'"><span class="dot" style="background:'+SECTIONS[k].color+'"></span>'+SECTIONS[k].t+'</button>';}
+function buildMenu(){
+  var groups=[{lab:"Start",keys:["intro"]},{lab:"🛡 Cybersecurity",keys:["cyber_dss","cyber_lab","cyber_projects","cyber_certs"]},{lab:"🎬 Cinematic",keys:["cine_work","cine_gallery"]},{lab:"🚁 Drones & Beyond",keys:["drone_build","drone_tech"]},{lab:"Contact",keys:["contact"]}];
+  var h="";for(var gi=0;gi<groups.length;gi++){h+='<div class="grp">'+groups[gi].lab+'</div>';for(var i=0;i<groups[gi].keys.length;i++){var k=groups[gi].keys[i];h+='<button data-k="'+k+'"><span class="dot" style="background:'+SECTIONS[k].color+'"></span>'+SECTIONS[k].t+'</button>';}}
   h+='<div class="sep"></div><a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a><a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>';
-  var m=$("#menu");m.innerHTML=h;m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){flyTo(b.getAttribute("data-k"));toggleMenu(false);});});}
+  var m=$("#menu");m.innerHTML=h;m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){flyTo(b.getAttribute("data-k"));toggleMenu(false);});});
+}
 function toggleMenu(v){state.menuOpen=(v===undefined?!state.menuOpen:v);$("#menu").classList.toggle("on",state.menuOpen);}
 $("#btnMenu").addEventListener("click",function(){toggleMenu();});
 function flyTo(key){var zz=null;for(var i=0;i<zones.length;i++)if(zones[i].key===key)zz=zones[i];if(!zz)return;var ux=-zz.x,uz=-zz.z,ul=Math.hypot(ux,uz)||1;state.autopilot={x:zz.x+ux/ul*20,z:zz.z+uz/ul*20,key:key};}
@@ -733,11 +801,11 @@ function start(){
   $("#gMode").textContent=state.mode.toUpperCase();$("#btnMode").textContent=state.mode==="easy"?"Sport":"Easy";
   $("#intro").classList.add("hidden");$("#hud").classList.remove("hidden");$("#hud").setAttribute("aria-hidden","false");
   if(isTouch)$("#sticks").classList.remove("hidden");
-  $("#hint").textContent=isTouch?"Left stick: steer · Right stick: gas · pull up to a landmark":"W/S gas · A/D steer · Space handbrake · Shift boost · G weather · H honk";
+  $("#hint").textContent=isTouch?"Left stick: steer · Right stick: gas · pull up to a display":"W/S gas · A/D steer · Space handbrake · Shift boost · G weather · H honk";
   if(audio.on){initAudio();if(audio.ctx&&audio.ctx.state==="suspended")audio.ctx.resume();}
 }
 $("#btnStart").addEventListener("click",start);
-$("#skipFly").addEventListener("click",function(e){e.preventDefault();start();flyTo("about");toggleMenu(true);});
+$("#skipFly").addEventListener("click",function(e){e.preventDefault();start();flyTo("intro");toggleMenu(true);});
 buildMenu();
 
 /* ========== loop ========== */
@@ -746,7 +814,6 @@ function frame(now){requestAnimationFrame(frame);var dt=(now-last)/1000;last=now
   for(var i=0;i<swayUniforms.length;i++)swayUniforms[i].value=clock;
   for(var i=0;i<updatables.length;i++)updatables[i](clock,dt);
   updateBursts(dt);
-  // contact beacon blink
   for(var i=0;i<zones.length;i++)if(zones[i].group.blink)zones[i].group.blink.visible=(Math.floor(clock*2)%2===0);
   if(state.flying)update(dt);
   acc+=dt;if(acc>0.06){drawMap();acc=0;}
