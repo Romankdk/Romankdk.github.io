@@ -176,6 +176,7 @@
       <a href="#" id="skipFly">Just show me the sections →</a>
     </div>
     <p class="muted" style="margin-top:12px">On a phone, two thumbsticks appear — left to steer, right for gas &amp; brake.</p>
+    <p class="muted" style="margin-top:8px">Interactive-3D concept inspired by <a href="https://bruno-simon.com/" target="_blank" rel="noopener">Bruno Simon</a> — built from scratch with my own world &amp; assets.</p>
   </div>
 </div>
 
@@ -356,6 +357,7 @@ var roadMat=mat(0x6b7280); roadMat.color.offsetHSL(0,-0.1,0);
 var GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,16),cone:new THREE.CylinderGeometry(0,1,1,16),
   pyr:new THREE.CylinderGeometry(0,0.72,0.8,4),prism:new THREE.CylinderGeometry(0.72,0.72,1,3),sph:new THREE.SphereGeometry(1,12,10),
   win:new THREE.BoxGeometry(1,1,0.1),tor:new THREE.TorusGeometry(1,0.1,8,24)};
+var bladeGeo=new THREE.ConeGeometry(0.6,1,3,1);bladeGeo.translate(0,0.5,0);
 
 /* ========== cartoon building ========== */
 var palettes=[0xef8f5a,0x6ab0a0,0x9ccf6a,0xd96b74,0xf2c14e,0x6aa0e0,0xf0efe6,0xe0a7c0,0x7f9ad0,0xb98adf];
@@ -391,7 +393,7 @@ function placeBuilding(x,z,opt){var b=building(opt);b.position.set(x,0,z);b.rota
 var bInfos=[];
 function nearZone(x,z,min){for(var k in ZPOS){if(Math.hypot(x-ZPOS[k][0],z-ZPOS[k][1])<min)return true;}return false;}
 function townFill(){
-  for(var i=0;i<52;i++){
+  for(var i=0;i<34;i++){
     var a=Math.random()*TAU, r=60+Math.random()*(WORLD*0.78);
     var x=Math.cos(a)*r, z=Math.sin(a)*r;
     if(Math.hypot(x,z-40)<58||inLake(x,z)||nearZone(x,z,54))continue;
@@ -427,6 +429,42 @@ function scatterNature(){
   var bush=new THREE.InstancedMesh(GEO.sph,mat(0x6cbf57),90);var bi=0;
   for(var i=0;i<90;i++){var a=Math.random()*TAU,r=40+Math.random()*(WORLD*0.82);var x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x,z-40)<46||inLake(x,z)||nearZone(x,z,40)){i--;continue;}var s=2+Math.random()*2;m.makeScale(s,s*0.8,s);m.setPosition(x,s*0.6,z);bush.setMatrixAt(bi++,m);}
   bush.count=bi;bush.instanceMatrix.needsUpdate=true;scene.add(bush);
+}
+
+/* ========== grass (instanced blades, wind sway) ========== */
+function scatterGrass(){
+  var N=2600;
+  var gMat=mat(0x62b84e);
+  gMat.onBeforeCompile=function(sh){sh.uniforms.uTime={value:0};swayUniforms.push(sh.uniforms.uTime);
+    sh.vertexShader="uniform float uTime;\n"+sh.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\n float gpx=instanceMatrix[3][0]; float gpz=instanceMatrix[3][2];\n transformed.x += sin(uTime*2.0+gpx*0.3+gpz*0.2)*0.22*max(position.y,0.0);\n transformed.z += cos(uTime*1.7+gpz*0.25)*0.16*max(position.y,0.0);");};
+  var gm=new THREE.InstancedMesh(bladeGeo,gMat,N);var m=new THREE.Matrix4(),rot=new THREE.Matrix4(),col=new THREE.Color(),gi=0;
+  for(var i=0;i<N;i++){var a=Math.random()*TAU,r=Math.random()*(WORLD*0.92);var x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(inLake(x,z)||Math.hypot(x,z-40)<42){i--;continue;}
+    var s=2.4+Math.random()*3.4, wdt=0.45+Math.random()*0.45;
+    m.makeScale(wdt,s,wdt);m.setPosition(x,0,z);rot.makeRotationY(Math.random()*TAU);m.multiply(rot);
+    gm.setMatrixAt(gi,m);col.setHex(0x62b84e).offsetHSL(0,0,(Math.random()-.5)*0.13);gm.setColorAt(gi,col);gi++;
+  }
+  gm.count=gi;gm.instanceMatrix.needsUpdate=true;if(gm.instanceColor)gm.instanceColor.needsUpdate=true;scene.add(gm);
+}
+
+/* ========== cottages lining the roads ========== */
+function roadHouses(){
+  var targets=[WORLDS.cyber.c,WORLDS.cine.c,WORLDS.drone.c,ZPOS.intro,ZPOS.contact];
+  var roofs=[0xb85c4a,0x5a6e8c,0x6a8f5a,0xcf8a3a];
+  for(var ti=0;ti<targets.length;ti++){var p=targets[ti];var len=Math.hypot(p[0],p[1]);if(len<60)continue;
+    var ux=p[0]/len,uz=p[1]/len,nx=-uz,nz=ux;
+    for(var d=46; d<len-34; d+=36){
+      for(var side=-1;side<=1;side+=2){
+        var ox=ux*d+nx*side*22, oz=uz*d+nz*side*22;
+        if(inLake(ox,oz)||nearZone(ox,oz,40)||Math.hypot(ox,oz-40)<54)continue;
+        var w=10+Math.random()*6, h=9+Math.random()*9, dd=10+Math.random()*5;
+        var b=placeBuilding(ox,oz,{w:w,d:dd,h:h,color:palettes[Math.floor(Math.random()*palettes.length)],roof:(Math.random()<0.7?"pitch":"pyr"),roofColor:roofs[Math.floor(Math.random()*4)]});
+        b.rotation.y=Math.atan2(nx*side,nz*side); // face the road
+        bInfos.push({x:ox,z:oz,w:w,d:dd,h:h});
+      }
+    }
+  }
 }
 
 /* ========== moving life ========== */
@@ -624,6 +662,12 @@ function buildCar(){
     var hub=new THREE.Mesh(GEO.cyl,hubMat);hub.scale.set(0.95,1.4,0.95);hub.rotation.z=Math.PI/2;spin.add(hub);
     car.add(outer);wheels.push({outer:outer,spin:spin});if(i<2)frontWheels.push(outer);
   }
+  // detail: wheel arches, grille, mirrors, bumpers
+  [[-2.7,3.2],[2.7,3.2],[-2.7,-3.5],[2.7,-3.5]].forEach(function(wp){var f=new THREE.Mesh(GEO.box,dark);f.scale.set(2.9,1.3,4.6);f.position.set(wp[0],3.5,wp[1]);car.add(f);});
+  var grille=new THREE.Mesh(GEO.box,dark);grille.scale.set(4.2,1.5,0.6);grille.position.set(0,2.5,6.0);car.add(grille);
+  [-3.1,3.1].forEach(function(x){var arm=new THREE.Mesh(GEO.box,dark);arm.scale.set(1.0,0.3,0.3);arm.position.set(x*0.9,4.5,2.4);car.add(arm);var mir=new THREE.Mesh(GEO.box,glass);mir.scale.set(0.5,1.0,1.3);mir.position.set(x,4.5,2.4);car.add(mir);});
+  var bf=new THREE.Mesh(GEO.box,dark);bf.scale.set(5.4,1.0,0.8);bf.position.set(0,1.6,5.6);car.add(bf);
+  var br=new THREE.Mesh(GEO.box,dark);br.scale.set(5.4,1.0,0.8);br.position.set(0,1.6,-5.3);car.add(br);
   car.position.set(0,0,235);scene.add(car);
   var tg=new THREE.BufferGeometry();var tp=new Float32Array(40*3);tg.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));
   trail=new THREE.Line(tg,new THREE.LineBasicMaterial({color:0x7fe0ef,transparent:true,opacity:0.5}));trail.frustumCulled=false;scene.add(trail);trail.pts=[];
@@ -631,7 +675,7 @@ function buildCar(){
 var blob=new THREE.Mesh(new THREE.CircleGeometry(6,22),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:0.26}));blob.rotation.x=-Math.PI/2;
 
 /* ========== build everything ========== */
-townFill();scatterNature();addLife();ZONE_ORDER.forEach(landmark);addWorldGates();ringCourse();buildCar();scene.add(blob);
+roadHouses();townFill();scatterNature();scatterGrass();addLife();ZONE_ORDER.forEach(landmark);addWorldGates();ringCourse();buildCar();scene.add(blob);
 setWeather("day");
 
 /* ========== weather ========== */
@@ -772,7 +816,7 @@ $("#paX").addEventListener("click",closePanel);
 function buildMenu(){
   var groups=[{lab:"Start",keys:["intro"]},{lab:"🛡 Cybersecurity",keys:["cyber_dss","cyber_lab","cyber_projects","cyber_certs"]},{lab:"🎬 Cinematic",keys:["cine_work","cine_gallery"]},{lab:"🚁 Drones & Beyond",keys:["drone_build","drone_tech"]},{lab:"Contact",keys:["contact"]}];
   var h="";for(var gi=0;gi<groups.length;gi++){h+='<div class="grp">'+groups[gi].lab+'</div>';for(var i=0;i<groups[gi].keys.length;i++){var k=groups[gi].keys[i];h+='<button data-k="'+k+'"><span class="dot" style="background:'+SECTIONS[k].color+'"></span>'+SECTIONS[k].t+'</button>';}}
-  h+='<div class="sep"></div><a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a><a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>';
+  h+='<div class="sep"></div><a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a><a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a><a href="https://bruno-simon.com/" target="_blank" rel="noopener" style="opacity:.7;font-size:.8rem">Inspired by Bruno Simon ↗</a>';
   var m=$("#menu");m.innerHTML=h;m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){flyTo(b.getAttribute("data-k"));toggleMenu(false);});});
 }
 function toggleMenu(v){state.menuOpen=(v===undefined?!state.menuOpen:v);$("#menu").classList.toggle("on",state.menuOpen);}
