@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fly — Yogendra Khadka</title>
-<meta name="description" content="Pilot a drone through a little toy town to explore Yogendra (Roman) Khadka's cybersecurity portfolio. A playable 3D portfolio.">
+<title>Drive — Yogendra Khadka</title>
+<meta name="description" content="Drive a little car through a toy town to explore Yogendra (Roman) Khadka's cybersecurity portfolio. A playable 3D portfolio.">
 <style>
   :root{
     --cyan:#19b6c9; --cyan-soft:rgba(25,182,201,.16); --gold:#f2c14e; --ok:#57c88a;
@@ -105,14 +105,14 @@
 <div id="hud" class="hidden" aria-hidden="true">
   <div class="tl">
     <div class="gauge"><div class="k">Speed</div><div class="v"><span id="gSpd">0</span><small> m/s</small></div></div>
-    <div class="gauge"><div class="k">Alt</div><div class="v"><span id="gAlt">0</span><small> m</small></div></div>
+    <div class="gauge"><div class="k">Gear</div><div class="v"><span id="gGear">N</span></div></div>
     <div class="gauge"><div class="k">Mode</div><div class="v" style="font-size:.92rem"><span id="gMode">EASY</span></div></div>
   </div>
   <div class="tr">
     <span class="pill" id="pBoost" style="opacity:.4">Boost</span>
     <button class="btn" id="btnWeather" title="Change weather (G)">☀ Day</button>
     <button class="btn" id="btnSound" title="Sound (N)">🔊</button>
-    <button class="btn" id="btnMode" title="Easy / Acro (T)">Acro</button>
+    <button class="btn" id="btnMode" title="Easy / Sport (T)">Sport</button>
     <button class="btn" id="btnView" title="Camera (V)">View</button>
     <button class="btn" id="btnMenu">☰</button>
   </div>
@@ -123,8 +123,8 @@
 </div>
 
 <div id="sticks" class="hidden">
-  <div class="stick" id="stickL"><span class="lbl">throttle · yaw</span><div class="nub"></div></div>
-  <div class="stick" id="stickR"><span class="lbl">move</span><div class="nub"></div></div>
+  <div class="stick" id="stickL"><span class="lbl">steer</span><div class="nub"></div></div>
+  <div class="stick" id="stickR"><span class="lbl">gas · brake</span><div class="nub"></div></div>
 </div>
 
 <div id="menu"></div>
@@ -137,10 +137,10 @@
 <div class="overlay hidden" id="intro">
   <div class="card">
     <h1>Fly my <span>portfolio</span></h1>
-    <p class="sub">I'm Yogendra (Roman) Khadka — a cybersecurity analyst and FPV drone builder. Pilot the drone around the little town and fly up to a landmark to open each part of my portfolio.</p>
-    <div class="seg" id="modePick"><span class="lab">Flight</span>
-      <button data-mode="easy" class="sel"><b>Easy</b>auto-steady</button>
-      <button data-mode="acro"><b>Acro</b>manual FPV</button>
+    <p class="sub">I'm Yogendra (Roman) Khadka — a cybersecurity analyst. Drive the little car around town and pull up to a landmark to open each part of my portfolio.</p>
+    <div class="seg" id="modePick"><span class="lab">Driving</span>
+      <button data-mode="easy" class="sel"><b>Easy</b>arcade grip</button>
+      <button data-mode="sport"><b>Sport</b>loose &amp; driftier</button>
     </div>
     <div class="seg" id="weatherPick"><span class="lab">Weather</span>
       <button data-w="day" class="sel"><b>☀ Day</b>sunny</button>
@@ -152,17 +152,17 @@
       <button data-s="off"><b>🔇 Off</b>silent</button>
     </div>
     <div class="keys">
-      <div><kbd>W</kbd><kbd>S</kbd> forward / back</div>
-      <div><kbd>A</kbd><kbd>D</kbd> turn</div>
-      <div><kbd>Space</kbd> up &nbsp; <kbd>C</kbd> down</div>
-      <div><kbd>Shift</kbd> boost &nbsp; <kbd>H</kbd> honk</div>
+      <div><kbd>W</kbd><kbd>S</kbd> gas / brake</div>
+      <div><kbd>A</kbd><kbd>D</kbd> steer</div>
+      <div><kbd>Space</kbd> handbrake &nbsp; <kbd>Shift</kbd> boost</div>
+      <div><kbd>H</kbd> honk &nbsp; <kbd>G</kbd> weather</div>
     </div>
-    <button class="btn gold big" id="btnStart">▶ Start flying</button>
+    <button class="btn gold big" id="btnStart">▶ Start driving</button>
     <div class="links">
       <a href="index.html">Academic home</a><a href="classic.html">Classic CV</a><a href="lab.html">Interactive labs</a>
       <a href="#" id="skipFly">Just show me the sections →</a>
     </div>
-    <p class="muted" style="margin-top:12px">On a phone, two thumbsticks appear — left for throttle &amp; turn, right to move.</p>
+    <p class="muted" style="margin-top:12px">On a phone, two thumbsticks appear — left to steer, right for gas &amp; brake.</p>
   </div>
 </div>
 
@@ -280,6 +280,17 @@ var ground=new THREE.Mesh(new THREE.CircleGeometry(WORLD,48),groundMat);ground.r
 var waterMat=new THREE.MeshMatcapMaterial({color:0x5fc7e6,matcap:MC.day,transparent:true,opacity:0.9});matcapMats.push(waterMat);
 var pond=new THREE.Mesh(new THREE.CircleGeometry(46,40),waterMat);pond.rotation.x=-Math.PI/2;pond.position.set(10,0.4,40);scene.add(pond);
 (function(){var g=pond.geometry;var pos=g.attributes.position;var base=[];for(var i=0;i<pos.count;i++)base.push(pos.getZ(i));updatables.push(function(t){for(var i=0;i<pos.count;i++){pos.setZ(i,base[i]+Math.sin(t*2+i)*0.4);}pos.needsUpdate=true;});})();
+// bigger lakes out in the landscape
+var LAKES=[[-185,145,72],[200,-60,58],[150,175,46]];
+function inLake(x,z){for(var i=0;i<LAKES.length;i++){var L=LAKES[i];if(Math.hypot(x-L[0],z-L[1])<L[2]+8)return true;}return false;}
+(function(){var lakeMat=new THREE.MeshMatcapMaterial({color:0x4fb8de,matcap:MC.day,transparent:true,opacity:0.92});matcapMats.push(lakeMat);
+  for(var i=0;i<LAKES.length;i++){var L=LAKES[i];
+    var shore=new THREE.Mesh(new THREE.RingGeometry(L[2],L[2]+7,40),mat(0xe9d8a6));shore.rotation.x=-Math.PI/2;shore.position.set(L[0],0.22,L[1]);scene.add(shore);
+    var lk=new THREE.Mesh(new THREE.CircleGeometry(L[2],40),lakeMat);lk.rotation.x=-Math.PI/2;lk.position.set(L[0],0.3,L[1]);scene.add(lk);
+    var gg=lk.geometry,pos=gg.attributes.position,base=[];for(var j=0;j<pos.count;j++)base.push(pos.getZ(j));
+    (function(pos,base,off){updatables.push(function(t){for(var j=0;j<pos.count;j++)pos.setZ(j,base[j]+Math.sin(t*1.6+j+off)*0.5);pos.needsUpdate=true;});})(pos,base,i*2);
+  }
+})();
 // roads: ring + spokes (dark plane strips)
 var roadMat=mat(0x6b7280); roadMat.color.offsetHSL(0,-0.1,0);
 (function(){
@@ -338,7 +349,7 @@ function townFill(){
   for(var i=0;i<70;i++){
     var a=Math.random()*TAU, r=40+Math.random()*(WORLD*0.78);
     var x=Math.cos(a)*r, z=Math.sin(a)*r;
-    if(Math.hypot(x-10,z-40)<64)continue; // pond/park
+    if(Math.hypot(x-10,z-40)<64||inLake(x,z))continue; // pond/park/lakes
     var tooNear=false;for(var k in ZPOS){if(Math.hypot(x-ZPOS[k][0],z-ZPOS[k][1])<26)tooNear=true;}
     if(tooNear)continue;
     var w=12+Math.random()*12, d=12+Math.random()*12, h=10+Math.random()*Math.random()*70;
@@ -363,7 +374,7 @@ function scatterNature(){
   for(var i=0;i<N;i++){
     var a=Math.random()*TAU,r=30+Math.random()*(WORLD*0.82);var x=Math.cos(a)*r,z=Math.sin(a)*r;
     // avoid inside pond
-    if(Math.hypot(x-10,z-40)<48){i--;continue;}
+    if(Math.hypot(x-10,z-40)<48||inLake(x,z)){i--;continue;}
     var s=2+Math.random()*2.4;
     m.makeScale(0.8*s,5*s,0.8*s);m.setPosition(x,2.5*s,z);trunk.setMatrixAt(ti++,m);
     // two cones stacked
@@ -374,7 +385,7 @@ function scatterNature(){
   scene.add(trunk);scene.add(canopy);
   // bushes
   var bush=new THREE.InstancedMesh(GEO.sph,mat(0x6cbf57),90);var bi=0;
-  for(var i=0;i<90;i++){var a=Math.random()*TAU,r=30+Math.random()*(WORLD*0.8);var x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x-10,z-40)<48){i--;continue;}var s=2+Math.random()*2;m.makeScale(s,s*0.8,s);m.setPosition(x,s*0.6,z);bush.setMatrixAt(bi++,m);}
+  for(var i=0;i<90;i++){var a=Math.random()*TAU,r=30+Math.random()*(WORLD*0.8);var x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x-10,z-40)<48||inLake(x,z)){i--;continue;}var s=2+Math.random()*2;m.makeScale(s,s*0.8,s);m.setPosition(x,s*0.6,z);bush.setMatrixAt(bi++,m);}
   bush.count=bi;bush.instanceMatrix.needsUpdate=true;scene.add(bush);
 }
 
@@ -476,37 +487,85 @@ function landmark(key){
   zones.push({key:key,x:p[0],z:p[1],y:top+14,color:color,ring:ring,core:core,group:g});
 }
 
-/* ========== ring course ========== */
+/* ========== checkpoint gates (drive through) ========== */
 var ringsArr=[],got=0;
 function ringCourse(){
-  var pts=[];var rc=10;for(var i=0;i<rc;i++){var a=i/rc*TAU;var rad=WORLD*0.34;pts.push(new THREE.Vector3(Math.cos(a)*rad+10,34+Math.sin(a*2)*18+Math.sin(a*3)*7,Math.sin(a)*rad+10));}
-  var curve=new THREE.CatmullRomCurve3(pts,true);var N=18;var on=curve.getSpacedPoints(N);
-  var geo=GEO.tor;
-  for(var i=0;i<N;i++){var p=on[i],pN=on[(i+1)%N];var mt=new THREE.MeshBasicMaterial({color:0xf2c14e});var r=new THREE.Mesh(geo,mt);r.scale.set(6.4,6.4,2.2);r.position.copy(p);var dir=new THREE.Vector3().subVectors(pN,p).normalize();r.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dir);scene.add(r);ringsArr.push({mesh:r,pos:p.clone(),got:false});}
+  var N=14, rad=150; // sit on the ring road
+  for(var i=0;i<N;i++){var a=i/N*TAU;var x=Math.cos(a)*rad,z=Math.sin(a)*rad;
+    var mt=new THREE.MeshBasicMaterial({color:0xf2c14e});
+    var r=new THREE.Mesh(GEO.tor,mt);r.scale.set(7,7,2.4);r.position.set(x,8,z);r.rotation.y=a+Math.PI/2;scene.add(r);
+    var post=new THREE.Mesh(GEO.cyl,mat(0xf0efe6));post.scale.set(0.7,8,0.7);post.position.set(x,4,z);scene.add(post);
+    ringsArr.push({mesh:r,pos:new THREE.Vector3(x,8,z),got:false});
+  }
   $("#rTot").textContent=N;
 }
 
-/* ========== drone ========== */
-var drone=new THREE.Group(),rotors=[],trail;
-function buildDrone(){
-  var dark=mat(0x2a2f3b),accent=mat(0x19b6c9);
-  var body=new THREE.Mesh(GEO.box,dark);body.scale.set(3.2,1,3.2);drone.add(body);
-  var top=new THREE.Mesh(GEO.box,accent);top.scale.set(2,0.7,2);top.position.y=0.7;drone.add(top);
-  var cam=new THREE.Mesh(GEO.box,mat(0x111318));cam.scale.set(0.9,0.9,0.9);cam.position.set(0,0.2,1.7);drone.add(cam);
-  var lens=new THREE.Mesh(GEO.cyl,new THREE.MeshBasicMaterial({color:0x7fe0ef}));lens.scale.set(0.3,0.3,0.3);lens.rotation.x=Math.PI/2;lens.position.set(0,0.2,2.1);drone.add(lens);
-  var P=[[1,1],[-1,1],[1,-1],[-1,-1]];
-  for(var i=0;i<4;i++){var arm=new THREE.Mesh(GEO.box,dark);arm.scale.set(0.5,0.3,4.6);arm.position.set(P[i][0]*1.4,0,P[i][1]*1.4);arm.rotation.y=(P[i][0]*P[i][1]>0?1:-1)*Math.PI/4;drone.add(arm);
-    var hub=new THREE.Mesh(GEO.cyl,dark);hub.scale.set(0.5,0.4,0.5);hub.position.set(P[i][0]*2.6,0.2,P[i][1]*2.6);drone.add(hub);
-    var rot=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({color:0xdfe8f5,transparent:true,opacity:0.5}));rot.scale.set(5,0.1,0.5);rot.position.set(P[i][0]*2.6,0.45,P[i][1]*2.6);drone.add(rot);rotors.push(rot);}
-  drone.position.set(10,30,WORLD*0.3);scene.add(drone);
-  // trail
+/* ========== roadside showcase billboards ========== */
+function addBillboards(){
+  for(var i=0;i<zones.length;i++){(function(zz){
+    var ux=-zz.x,uz=-zz.z,ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
+    var bx=zz.x+ux*34, bz=zz.z+uz*34;
+    var c=document.createElement("canvas");c.width=512;c.height=256;var g=c.getContext("2d");
+    g.fillStyle="#0e1526";rr(g,0,0,512,256,26);g.fill();g.strokeStyle=zz.color;g.lineWidth=9;rr(g,7,7,498,242,22);g.stroke();
+    g.textAlign="center";g.fillStyle=zz.color;g.font="700 70px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText(SECTIONS[zz.key].t,256,112);
+    g.fillStyle="#cfe0f5";g.font="500 30px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText(SECTIONS[zz.key].tag,256,164);
+    g.fillStyle="#8aa0bd";g.font="500 23px -apple-system,Segoe UI,Roboto,sans-serif";g.fillText("drive up to open \u2192",256,212);
+    var board=new THREE.Mesh(GEO.box,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));
+    board.scale.set(34,17,0.7);board.position.set(bx,23,bz);board.rotation.y=Math.atan2(ux,uz);scene.add(board);
+    [-13,13].forEach(function(o){var post=new THREE.Mesh(GEO.box,mat(0x6a4a3a));post.scale.set(1.5,30,1.5);post.position.set(bx-uz*o,14,bz+ux*o);scene.add(post);});
+  })(zones[i]);}
+}
+
+/* ========== car (original cartoon roadster) ========== */
+var car=new THREE.Group(),wheels=[],frontWheels=[],trail;
+function buildCar(){
+  var paint=mat(0x19b6c9), dark=mat(0x23303f);
+  var glass=new THREE.MeshMatcapMaterial({color:0x173149,matcap:MC.day});matcapMats.push(glass);
+  // lower skirt + chassis
+  var skirt=new THREE.Mesh(GEO.box,dark);skirt.scale.set(5.8,1.4,10.4);skirt.position.y=1.5;car.add(skirt);
+  var body=new THREE.Mesh(GEO.box,paint);body.scale.set(5.4,2.0,9.6);body.position.y=2.7;car.add(body);
+  var deck=new THREE.Mesh(GEO.box,paint);deck.scale.set(5.0,1.1,6.0);deck.position.set(0,3.8,-0.4);car.add(deck);
+  // nose + hood taper
+  var nose=new THREE.Mesh(GEO.box,paint);nose.scale.set(5.0,1.5,2.0);nose.position.set(0,2.6,5.0);car.add(nose);
+  var hood=new THREE.Mesh(GEO.box,paint);hood.scale.set(4.6,0.6,3.0);hood.position.set(0,3.5,3.6);car.add(hood);
+  // cabin + glass + roof
+  var cab=new THREE.Mesh(GEO.box,glass);cab.scale.set(4.4,2.3,4.6);cab.position.set(0,4.7,-0.6);car.add(cab);
+  var roof=new THREE.Mesh(GEO.box,paint);roof.scale.set(4.2,0.7,4.2);roof.position.set(0,6.0,-0.6);car.add(roof);
+  // patrol-style beacon (nods to the security theme)
+  var beacon=new THREE.Mesh(GEO.sph,new THREE.MeshBasicMaterial({color:0x7fe0ef}));beacon.scale.set(0.95,0.65,0.95);beacon.position.set(0,6.6,-0.6);car.add(beacon);car.beacon=beacon;
+  // spoiler
+  var sp1=new THREE.Mesh(GEO.box,dark);sp1.scale.set(5.0,0.3,1.4);sp1.position.set(0,4.5,-5.1);car.add(sp1);
+  [-2.0,2.0].forEach(function(x){var leg=new THREE.Mesh(GEO.box,dark);leg.scale.set(0.4,1.4,0.9);leg.position.set(x,3.9,-4.9);car.add(leg);});
+  // headlights + taillights
+  var hlM=new THREE.MeshBasicMaterial({color:0xfff6cf});
+  [-1.7,1.7].forEach(function(x){var l=new THREE.Mesh(GEO.sph,hlM);l.scale.set(0.7,0.7,0.5);l.position.set(x,2.7,5.9);car.add(l);});
+  var tlM=new THREE.MeshBasicMaterial({color:0xff5a4d});
+  [-1.9,1.9].forEach(function(x){var l=new THREE.Mesh(GEO.box,tlM);l.scale.set(0.9,0.7,0.3);l.position.set(x,2.9,-5.0);car.add(l);});
+  // number roundel on each door
+  var dc=document.createElement("canvas");dc.width=dc.height=64;var dg=dc.getContext("2d");
+  dg.fillStyle="#f0efe6";dg.beginPath();dg.arc(32,32,30,0,TAU);dg.fill();
+  dg.fillStyle="#19b6c9";dg.font="700 38px -apple-system,Segoe UI,Roboto,sans-serif";dg.textAlign="center";dg.textBaseline="middle";dg.fillText("01",32,35);
+  var dMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(dc),transparent:true});
+  [-1,1].forEach(function(s){var pl=new THREE.Mesh(GEO.win,dMat);pl.scale.set(2.3,2.3,1);pl.position.set(s*2.78,3.4,-0.4);pl.rotation.y=s>0?Math.PI/2:-Math.PI/2;car.add(pl);});
+  // wheels (outer=steer, spin=roll)
+  var tyreMat=mat(0x1b1f29), hubMat=mat(0xf0efe6);
+  var WP=[[-2.7,3.2],[2.7,3.2],[-2.7,-3.5],[2.7,-3.5]];
+  for(var i=0;i<4;i++){
+    var outer=new THREE.Group();outer.position.set(WP[i][0],2.0,WP[i][1]);
+    var spin=new THREE.Group();outer.add(spin);
+    var tyre=new THREE.Mesh(GEO.cyl,tyreMat);tyre.scale.set(2.1,1.3,2.1);tyre.rotation.z=Math.PI/2;spin.add(tyre);
+    var hub=new THREE.Mesh(GEO.cyl,hubMat);hub.scale.set(0.95,1.4,0.95);hub.rotation.z=Math.PI/2;spin.add(hub);
+    car.add(outer);wheels.push({outer:outer,spin:spin});if(i<2)frontWheels.push(outer);
+  }
+  car.position.set(10,0,WORLD*0.3);scene.add(car);
+  // ground speed trail
   var tg=new THREE.BufferGeometry();var tp=new Float32Array(40*3);tg.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));
   trail=new THREE.Line(tg,new THREE.LineBasicMaterial({color:0x7fe0ef,transparent:true,opacity:0.5}));trail.frustumCulled=false;scene.add(trail);trail.pts=[];
 }
-var blob=new THREE.Mesh(new THREE.CircleGeometry(4,20),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:0.22}));blob.rotation.x=-Math.PI/2;
+var blob=new THREE.Mesh(new THREE.CircleGeometry(6,22),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:0.26}));blob.rotation.x=-Math.PI/2;
 
 /* ========== build everything ========== */
-townFill();scatterNature();addLife();ZONE_ORDER.forEach(landmark);ringCourse();buildDrone();scene.add(blob);
+townFill();scatterNature();addLife();ZONE_ORDER.forEach(landmark);addBillboards();ringCourse();buildCar();scene.add(blob);
 // merge bInfos with downtown zone (for collision near experience towers handled loosely)
 setWeather("day");
 
@@ -543,8 +602,7 @@ function updateBursts(dt){for(var b=bursts.length-1;b>=0;b--){var o=bursts[b];o.
 
 /* ========== state / controls ========== */
 var state={flying:false,mode:"easy",view:"chase",menuOpen:false,panel:null,autopilot:null};
-var vel=new THREE.Vector3(),yaw=Math.PI,pitch=0,roll=0,keys={};
-var MINY=2.4,MAXY=170;
+var speed=0,yaw=Math.PI,steer=0,carRoll=0,carPitch=0,bob=0,keys={};
 addEventListener("keydown",function(e){
   if(e.repeat)return;var k=e.code;
   if(k==="Escape"){if(state.panel)closePanel();else if(state.menuOpen)toggleMenu(false);return;}
@@ -565,52 +623,71 @@ function bindStick(el,store){var nub=el.querySelector(".nub"),id=null,cx,cy,R=58
 bindStick($("#stickL"),tl);bindStick($("#stickR"),tr);
 var isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
 
-/* ========== physics ========== */
-var tmpF=new THREE.Vector3(),tmpR=new THREE.Vector3();
+/* ========== car physics ========== */
 function update(dt){
   dt=Math.min(dt,0.05);
-  var yawIn=0,boost=keys.ShiftLeft?1:0;
-  var fwd=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
-  var turn=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0);
-  var up=(keys.Space?1:0)-(keys.KeyC?1:0);
-  if(tl.active){up+=-tl.y;yawIn+=-tl.x;}
-  if(tr.active)fwd+=-tr.y;
-  var strafe=tr.active?tr.x:0;
-  if(state.mode==="easy"){
-    yaw+=(turn+yawIn)*1.8*dt;var speed=26+boost*36;
-    tmpF.set(Math.sin(yaw),0,Math.cos(yaw));tmpR.set(Math.cos(yaw),0,-Math.sin(yaw));
-    vel.x+=(tmpF.x*fwd+tmpR.x*strafe)*speed*dt;vel.z+=(tmpF.z*fwd+tmpR.z*strafe)*speed*dt;
-    vel.y+=up*(34+boost*20)*dt;vel.multiplyScalar(0.9);
-    var localF=(vel.x*tmpF.x+vel.z*tmpF.z);pitch+=(-localF*0.012-pitch)*0.15;roll+=(-(turn+yawIn)*0.28-roll)*0.15;
+  var p=car.position;
+  var boost=keys.ShiftLeft?1:0, hand=keys.Space?1:0;
+  var throttle=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+  var steerIn=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0);
+  if(tl.active){steerIn+=-tl.x;throttle+=-tl.y;}
+  if(tr.active){throttle+=-tr.y;steerIn+=tr.x;}
+  throttle=Math.max(-1,Math.min(1,throttle));steerIn=Math.max(-1,Math.min(1,steerIn));
+
+  if(state.autopilot){
+    var tg=state.autopilot;var dx=tg.x-p.x,dz=tg.z-p.z;var dist=Math.hypot(dx,dz);
+    var tyaw=Math.atan2(dx,dz);var diff=((tyaw-yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+    yaw+=Math.max(-2.4*dt,Math.min(2.4*dt,diff));
+    speed=dist>26?46:Math.max(6,dist*0.9);
+    if(dist<22){state.autopilot=null;speed=0;openPanel(tg.key);}
+    steer+=(0-steer)*0.2;
   } else {
-    pitch+=fwd*1.4*dt;roll+=strafe*1.4*dt-(turn?turn*0.6*dt:0);yaw+=yawIn*1.6*dt+((keys.KeyQ?1:0)-(keys.KeyE?1:0))*1.6*dt;
-    pitch*=0.96;roll*=0.96;pitch=Math.max(-1.1,Math.min(1.1,pitch));roll=Math.max(-1.1,Math.min(1.1,roll));
-    var thrust=(up>0?1:0)*(46+boost*30);var dir=new THREE.Vector3(Math.sin(roll),Math.cos(pitch)*Math.cos(roll),Math.sin(pitch));dir.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-    vel.addScaledVector(dir,thrust*dt);vel.y-=26*dt;vel.multiplyScalar(0.985);
+    var sport=state.mode==="sport";
+    var acc=throttle>0?(sport?46:38):(throttle<0?(speed>0?60:30):0);
+    speed+=throttle*acc*dt;
+    var drag=hand?2.6:(throttle===0?1.3:0.5);
+    speed-=speed*drag*dt;
+    var mx=(sport?64:50)+boost*20, mr=18;
+    if(speed>mx)speed=mx; if(speed<-mr)speed=-mr; if(Math.abs(speed)<0.04)speed=0;
+    var turnRate=(sport?1.6:1.3)*(hand?1.5:1);
+    steer+=(steerIn*turnRate-steer)*(sport?0.12:0.2);
   }
-  drone.position.addScaledVector(vel,dt);
-  if(drone.position.y<MINY){drone.position.y=MINY;if(vel.y<0)vel.y=0;}
-  if(drone.position.y>MAXY){drone.position.y=MAXY;if(vel.y>0)vel.y=0;}
-  var lim=WORLD*0.96;["x","z"].forEach(function(ax){if(drone.position[ax]<-lim){drone.position[ax]=-lim;vel[ax]=0;}if(drone.position[ax]>lim){drone.position[ax]=lim;vel[ax]=0;}});
-  var r=2.6,p=drone.position;
-  if(!state.autopilot)for(var i=0;i<bInfos.length;i++){var b=bInfos[i];if(p.y>b.h+r)continue;var minx=b.x-b.w/2-r,maxx=b.x+b.w/2+r,minz=b.z-b.d/2-r,maxz=b.z+b.d/2+r;
-    if(p.x>minx&&p.x<maxx&&p.z>minz&&p.z<maxz){var dx=Math.min(p.x-minx,maxx-p.x),dz=Math.min(p.z-minz,maxz-p.z);if(dx<dz){p.x=p.x<b.x?minx:maxx;vel.x*=-0.2;}else{p.z=p.z<b.z?minz:maxz;vel.z*=-0.2;}}}
-  if(state.autopilot){var tg=state.autopilot;var horiz=Math.hypot(tg.x-p.x,tg.z-p.z);var ty=horiz>28?Math.max(tg.y,118):tg.y;var to=new THREE.Vector3(tg.x-p.x,ty-p.y,tg.z-p.z);var d=to.length();
-    if(horiz<7&&Math.abs(tg.y-p.y)<9){state.autopilot=null;vel.set(0,0,0);openPanel(tg.key);}else{to.normalize();var step=Math.min(90,Math.max(24,d))*dt;p.addScaledVector(to,step);yaw=Math.atan2(tg.x-p.x,tg.z-p.z);vel.set(0,0,0);pitch*=0.9;roll*=0.9;}}
-  drone.rotation.set(pitch,yaw,roll,"YXZ");
-  for(var i=0;i<rotors.length;i++)rotors[i].rotation.y+=(0.8+boost)*(i%2?1:-1)*dt*60;
-  // trail
-  trail.pts.unshift(p.x,p.y-0.5,p.z);if(trail.pts.length>120)trail.pts.length=120;var tp=trail.geometry.attributes.position.array;for(var i=0;i<40;i++){var j=i*3;tp[j]=trail.pts[j]||p.x;tp[j+1]=trail.pts[j+1]||p.y;tp[j+2]=trail.pts[j+2]||p.z;}trail.geometry.attributes.position.needsUpdate=true;trail.material.opacity=Math.min(0.5,vel.length()/40);
-  blob.position.set(p.x,0.2,p.z);var sc=1+(p.y-MINY)/60;blob.scale.set(sc,sc,sc);blob.material.opacity=Math.max(0.05,0.26-(p.y-MINY)/500);
-  // zones
-  var near=null,nd=1e9;for(var i=0;i<zones.length;i++){var zz=zones[i];zz.ring.rotation.z+=dt*0.8;zz.core.rotation.y+=dt;var dxz=Math.hypot(p.x-zz.x,p.z-zz.z),dy=Math.abs(p.y-zz.y);var dd=dxz+dy*0.6;if(dxz<18&&dy<32&&dd<nd){nd=dd;near=zz;}}
+  var grip=Math.min(1,Math.abs(speed)/9);
+  yaw+=steer*grip*dt*1.9*(speed<0?-1:1);
+
+  // move
+  var fx=Math.sin(yaw),fz=Math.cos(yaw);
+  p.x+=fx*speed*dt; p.z+=fz*speed*dt;
+  // solid buildings
+  var r=4.4;
+  if(!state.autopilot)for(var i=0;i<bInfos.length;i++){var b=bInfos[i];var minx=b.x-b.w/2-r,maxx=b.x+b.w/2+r,minz=b.z-b.d/2-r,maxz=b.z+b.d/2+r;
+    if(p.x>minx&&p.x<maxx&&p.z>minz&&p.z<maxz){var ddx=Math.min(p.x-minx,maxx-p.x),ddz=Math.min(p.z-minz,maxz-p.z);if(ddx<ddz){p.x=p.x<b.x?minx:maxx;}else{p.z=p.z<b.z?minz:maxz;}speed*=0.25;}}
+  // edge
+  var lim=WORLD*0.97, rr0=Math.hypot(p.x,p.z);if(rr0>lim){var a=Math.atan2(p.z,p.x);p.x=Math.cos(a)*lim;p.z=Math.sin(a)*lim;speed*=0.5;}
+  // water: slow down + sit lower
+  var inWater=inLake(p.x,p.z)||Math.hypot(p.x-10,p.z-40)<46;if(inWater)speed*=0.965;
+  // ground + suspension bob + tilt
+  bob+=(((inWater?-0.8:0)+(Math.abs(speed)>2?Math.sin(performance.now()*0.018)*0.16:0))-bob)*0.2;
+  p.y=bob;
+  carRoll+=(-steer*grip*0.6-carRoll)*0.15;
+  carPitch+=((-throttle*0.05+(hand&&Math.abs(speed)>6?0.04:0))-carPitch)*0.1;
+  car.rotation.set(carPitch,yaw,carRoll,"YXZ");
+  // wheels
+  var rollAmt=speed*dt*0.5;
+  for(var i=0;i<wheels.length;i++)wheels[i].spin.rotation.x+=rollAmt;
+  for(var i=0;i<frontWheels.length;i++)frontWheels[i].rotation.y=steer*0.45;
+  // trail + shadow
+  trail.pts.unshift(p.x,1.0,p.z);if(trail.pts.length>120)trail.pts.length=120;var tp=trail.geometry.attributes.position.array;for(var i=0;i<40;i++){var j=i*3;tp[j]=trail.pts[j]||p.x;tp[j+1]=trail.pts[j+1]||1.0;tp[j+2]=trail.pts[j+2]||p.z;}trail.geometry.attributes.position.needsUpdate=true;trail.material.opacity=Math.min(0.5,Math.abs(speed)/40);
+  blob.position.set(p.x,0.25,p.z);
+  // zones (drive up)
+  var near=null,nd=1e9;for(var i=0;i<zones.length;i++){var zz=zones[i];zz.ring.rotation.z+=dt*0.8;zz.core.rotation.y+=dt;var dxz=Math.hypot(p.x-zz.x,p.z-zz.z);if(dxz<26&&dxz<nd){nd=dxz;near=zz;}}
   if(near&&!state.autopilot&&state.panel!==near.key)openPanel(near.key);
-  // rings
-  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];if(rr2.got)continue;if(p.distanceTo(rr2.pos)<6.2){rr2.got=true;rr2.mesh.material.color.setHex(0x57c88a);rr2.mesh.material.transparent=true;rr2.mesh.material.opacity=0.4;got++;$("#rNow").textContent=got;collectSfx();burst(rr2.pos.clone(),0xf2c14e);if(got===ringsArr.length){toast("Course complete! ✦");burst(p.clone(),0x57c88a);}}}
+  // gates
+  for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];if(rr2.got)continue;if(Math.hypot(p.x-rr2.pos.x,p.z-rr2.pos.z)<7.4){rr2.got=true;rr2.mesh.material.color.setHex(0x57c88a);rr2.mesh.material.transparent=true;rr2.mesh.material.opacity=0.5;got++;$("#rNow").textContent=got;collectSfx();burst(rr2.pos.clone(),0xf2c14e);if(got===ringsArr.length){toast("Course complete! \u2726");burst(p.clone(),0x57c88a);}}}
   // camera
-  if(state.view==="fpv"){var off=new THREE.Vector3(0,1.2,2.4).applyEuler(new THREE.Euler(0,yaw,0));camera.position.lerp(p.clone().add(off),0.4);camera.lookAt(new THREE.Vector3(Math.sin(yaw),-pitch*0.6,Math.cos(yaw)).add(p));}
-  else {var off=new THREE.Vector3(-Math.sin(yaw)*24,13,-Math.cos(yaw)*24);camera.position.lerp(p.clone().add(off),0.08);camera.lookAt(p.x+Math.sin(yaw)*8,p.y+1,p.z+Math.cos(yaw)*8);}
-  $("#gSpd").textContent=Math.round(vel.length());$("#gAlt").textContent=Math.round(p.y);$("#pBoost").style.opacity=boost?1:0.4;
+  if(state.view==="hood"){var off=new THREE.Vector3(fx*2.5,5.0,fz*2.5);camera.position.lerp(p.clone().add(off),0.45);camera.lookAt(p.x+fx*40,p.y+3.5,p.z+fz*40);}
+  else {var off=new THREE.Vector3(-fx*27,14,-fz*27);camera.position.lerp(p.clone().add(off),0.12);camera.lookAt(p.x+fx*10,p.y+3,p.z+fz*10);}
+  $("#gSpd").textContent=Math.round(Math.abs(speed));$("#gGear").textContent=speed>0.5?"D":(speed<-0.5?"R":"N");$("#pBoost").style.opacity=boost?1:0.4;
 }
 
 /* ========== minimap ========== */
@@ -620,7 +697,7 @@ function drawMap(){mg.clearRect(0,0,MS,MS);var R=WORLD;var s=MS/(R*2);function X
   mg.fillStyle="rgba(180,200,220,.4)";for(var i=0;i<bInfos.length;i++){var b=bInfos[i];mg.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*s,b.d*s);}
   for(var i=0;i<ringsArr.length;i++){var rr2=ringsArr[i];mg.beginPath();mg.arc(X(rr2.pos.x),Z(rr2.pos.z),2.5,0,TAU);mg.fillStyle=rr2.got?"rgba(87,200,138,.5)":"#f2c14e";mg.fill();}
   for(var i=0;i<zones.length;i++){var zz=zones[i];mg.beginPath();mg.arc(X(zz.x),Z(zz.z),7,0,TAU);mg.fillStyle=zz.color;mg.fill();mg.fillStyle="#06101f";mg.font="700 11px sans-serif";mg.textAlign="center";mg.textBaseline="middle";mg.fillText(SECTIONS[zz.key].t[0],X(zz.x),Z(zz.z));}
-  var p=drone.position;mg.save();mg.translate(X(p.x),Z(p.z));mg.rotate(yaw);mg.beginPath();mg.moveTo(0,-9);mg.lineTo(6,7);mg.lineTo(0,3);mg.lineTo(-6,7);mg.closePath();mg.fillStyle="#19b6c9";mg.strokeStyle="#fff";mg.lineWidth=1.5;mg.fill();mg.stroke();mg.restore();
+  var p=car.position;mg.save();mg.translate(X(p.x),Z(p.z));mg.rotate(yaw);mg.beginPath();mg.moveTo(0,-9);mg.lineTo(6,7);mg.lineTo(0,3);mg.lineTo(-6,7);mg.closePath();mg.fillStyle="#19b6c9";mg.strokeStyle="#fff";mg.lineWidth=1.5;mg.fill();mg.stroke();mg.restore();
 }
 
 /* ========== panels / menu ========== */
@@ -632,12 +709,12 @@ function buildMenu(){var h="";for(var i=0;i<ZONE_ORDER.length;i++){var k=ZONE_OR
   var m=$("#menu");m.innerHTML=h;m.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){flyTo(b.getAttribute("data-k"));toggleMenu(false);});});}
 function toggleMenu(v){state.menuOpen=(v===undefined?!state.menuOpen:v);$("#menu").classList.toggle("on",state.menuOpen);}
 $("#btnMenu").addEventListener("click",function(){toggleMenu();});
-function flyTo(key){var zz=null;for(var i=0;i<zones.length;i++)if(zones[i].key===key)zz=zones[i];if(!zz)return;state.autopilot={x:zz.x+12,y:zz.y,z:zz.z+12,key:key};}
+function flyTo(key){var zz=null;for(var i=0;i<zones.length;i++)if(zones[i].key===key)zz=zones[i];if(!zz)return;var ux=-zz.x,uz=-zz.z,ul=Math.hypot(ux,uz)||1;state.autopilot={x:zz.x+ux/ul*20,z:zz.z+uz/ul*20,key:key};}
 
 /* ========== mode / view / sound ========== */
-function toggleMode(){state.mode=state.mode==="easy"?"acro":"easy";$("#gMode").textContent=state.mode.toUpperCase();$("#btnMode").textContent=state.mode==="easy"?"Acro":"Easy";if(state.mode==="acro"){pitch=0;roll=0;}toast(state.mode==="easy"?"Easy flight":"Acro mode");}
+function toggleMode(){state.mode=state.mode==="easy"?"sport":"easy";$("#gMode").textContent=state.mode.toUpperCase();$("#btnMode").textContent=state.mode==="easy"?"Sport":"Easy";toast(state.mode==="easy"?"Easy drive":"Sport mode");}
 $("#btnMode").addEventListener("click",toggleMode);
-function toggleView(){state.view=state.view==="chase"?"fpv":"chase";toast(state.view==="fpv"?"FPV view":"Chase view");}
+function toggleView(){state.view=state.view==="chase"?"hood":"chase";toast(state.view==="hood"?"Hood cam":"Chase cam");}
 $("#btnView").addEventListener("click",toggleView);
 $("#btnWeather").addEventListener("click",cycleWeather);
 function toggleSound(){audio.on=!audio.on;$("#btnSound").textContent=audio.on?"🔊":"🔇";if(audio.on){initAudio();if(audio.ctx&&audio.ctx.state==="suspended")audio.ctx.resume();}toast(audio.on?"Sound on":"Sound off");}
@@ -653,10 +730,10 @@ segPick("#weatherPick","data-w",function(v){setWeather(v);});
 segPick("#soundPick","data-s",function(v){audio.on=(v==="on");$("#btnSound").textContent=audio.on?"🔊":"🔇";});
 function start(){
   state.flying=true;
-  $("#gMode").textContent=state.mode.toUpperCase();$("#btnMode").textContent=state.mode==="easy"?"Acro":"Easy";
+  $("#gMode").textContent=state.mode.toUpperCase();$("#btnMode").textContent=state.mode==="easy"?"Sport":"Easy";
   $("#intro").classList.add("hidden");$("#hud").classList.remove("hidden");$("#hud").setAttribute("aria-hidden","false");
   if(isTouch)$("#sticks").classList.remove("hidden");
-  $("#hint").textContent=isTouch?"Left stick: throttle & turn · Right stick: move · fly up to a landmark":"W/S fly · A/D turn · Space up · C down · Shift boost · T acro · G weather · H honk";
+  $("#hint").textContent=isTouch?"Left stick: steer · Right stick: gas · pull up to a landmark":"W/S gas · A/D steer · Space handbrake · Shift boost · G weather · H honk";
   if(audio.on){initAudio();if(audio.ctx&&audio.ctx.state==="suspended")audio.ctx.resume();}
 }
 $("#btnStart").addEventListener("click",start);
@@ -678,7 +755,7 @@ function frame(now){requestAnimationFrame(frame);var dt=(now-last)/1000;last=now
 $("#loader").classList.add("hidden");$("#intro").classList.remove("hidden");
 requestAnimationFrame(frame);
 addEventListener("resize",function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-window.__fly={start:start,flyTo:flyTo,state:state,drone:drone,setWeather:setWeather,toggleMode:toggleMode};
+window.__fly={start:start,flyTo:flyTo,state:state,car:car,setWeather:setWeather,toggleMode:toggleMode};
 })();
 </script>
 </body>
