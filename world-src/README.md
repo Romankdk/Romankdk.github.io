@@ -46,4 +46,6 @@ rm -rf ../world && cp -r dist ../world
 2. `npm run compress` makes GPU-friendly KTX2/ETC1S copies (needs `@gltf-transform/cli` + KTX-Software `toktx`; the script skips gracefully if they're missing).
 3. Load the compressed `.glb` with Three's `GLTFLoader` and swap it in for the procedural placeholder in the matching module.
 
+**Fast path for the FPV drone:** drop your file at `static/drone.glb`, run `npm run compress`, then set `ASSETS.droneGLB = true` in `src/sections.js`. The hero quad swaps to your model automatically (it's auto-scaled). If you use a model from a marketplace (e.g. CGTrader), check its license first — many require attribution and some disallow reuse.
+
 Current models are procedural (built in code) so the scene runs with zero external assets.

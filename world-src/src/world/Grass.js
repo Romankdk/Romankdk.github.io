@@ -10,7 +10,7 @@ export default class Grass {
     this._build();
   }
   _build() {
-    const N = 7000;
+    const N = 12000;
     const blade = new THREE.ConeGeometry(0.11, 1, 3, 1); blade.translate(0, 0.5, 0);
     const mat = new THREE.MeshStandardMaterial({ color: 0x5fb04a, roughness: 1 });
     mat.onBeforeCompile = (sh) => {

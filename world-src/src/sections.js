@@ -79,3 +79,7 @@ export const SECTIONS = {
 };
 
 export const ZONE_ORDER = ['intro','cyber_dss','cyber_lab','cyber_projects','cyber_certs','cine_work','cine_gallery','drone_build','drone_tech','contact'];
+
+// Drop a real model at world-src/static/drone.glb, run `npm run compress`, then
+// set droneGLB:true to swap it in for the procedural FPV quad.
+export const ASSETS = { droneGLB: false };

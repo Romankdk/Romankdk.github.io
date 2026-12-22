@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { SECTIONS, ZONE_ORDER, WORLDS } from '../sections.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { SECTIONS, ZONE_ORDER, WORLDS, ASSETS } from '../sections.js';
 
 // Interactive displays: a themed marker per section; driving close opens its panel.
 export default class Zones {
@@ -58,10 +59,12 @@ export default class Zones {
         this.physics.addStaticBox(s.pos[0], s.pos[1], 8, 5, 2); top = 6.5;
       }
     } else if (s.world === 'drone') {
-      if (key === 'drone_build') { // hero drone on stand
+      if (key === 'drone_build') { // hero FPV quad on a stand
         addBox(0xf0efe6, [0.6, 3, 0.6], [0, 1.5, 0]);
-        this.hero = this._drone(); this.hero.position.y = 4; this.hero.scale.setScalar(1.6); g.add(this.hero);
-        top = 6;
+        this.heroPivot = new THREE.Group(); this.heroPivot.position.y = 4.2; g.add(this.heroPivot);
+        this.hero = this._drone(); this.hero.scale.setScalar(2.1); this.heroPivot.add(this.hero);
+        this._tryLoadHeroGLB(); // swap in a real .glb if one exists at /world/drone.glb
+        top = 6.5;
       } else { // bench
         addBox(0x6a4a3a, [5, 1.6, 2.4], [0, 0.8, 0]);
         addBox(0x23303f, [1.4, 1.8, 0.5], [-1.4, 2.4, 0]);
@@ -77,16 +80,64 @@ export default class Zones {
   }
 
   _drone() {
+    // Detailed 5" freestyle FPV quad (original model, built in code).
     const g = new THREE.Group();
-    const std = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
+    const std = (c, r = 0.6, m = 0.1) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+    const emis = (c, i = 0.8) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i });
     const box = new THREE.BoxGeometry(1, 1, 1);
-    const b = new THREE.Mesh(box, std(0x2a2f3b)); b.scale.set(1.3, 0.4, 1.3); g.add(b);
-    const t = new THREE.Mesh(box, std(0x37c88a)); t.scale.set(0.8, 0.3, 0.8); t.position.y = 0.3; g.add(t);
+    const carbon = std(0x15171c, 0.5, 0.2);
+    const accent = 0x37c88a;
+
+    // stack plates (bottom + top)
+    const bot = new THREE.Mesh(box, carbon); bot.scale.set(0.9, 0.06, 1.3); bot.position.y = -0.05; bot.castShadow = true; g.add(bot);
+    const topP = new THREE.Mesh(box, carbon); topP.scale.set(0.8, 0.06, 1.0); topP.position.y = 0.34; topP.castShadow = true; g.add(topP);
+    // standoffs
+    [[0.32, 0.42], [-0.32, 0.42], [0.32, -0.42], [-0.32, -0.42]].forEach((p) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 8), std(0xff5a4d, 0.5, 0.3)); s.position.set(p[0], 0.15, p[1]); g.add(s); });
+    // electronics stack (FC/ESC) between plates
+    const stack = new THREE.Mesh(box, std(0x1b4a3a, 0.7)); stack.scale.set(0.5, 0.18, 0.5); stack.position.y = 0.14; g.add(stack);
+
+    // arms (carbon X), motors, props
+    this.props = [];
+    const armLen = 1.15;
     [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach((P) => {
-      const arm = new THREE.Mesh(box, std(0x2a2f3b)); arm.scale.set(0.2, 0.12, 1.9); arm.position.set(P[0] * 0.6, 0, P[1] * 0.6); arm.rotation.y = (P[0] * P[1] > 0 ? 1 : -1) * Math.PI / 4; g.add(arm);
-      const rot = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: 0xdfe8f5, transparent: true, opacity: 0.5 })); rot.scale.set(2, 0.05, 0.2); rot.position.set(P[0] * 1.05, 0.2, P[1] * 1.05); g.add(rot);
+      const ang = Math.atan2(P[1], P[0]);
+      const arm = new THREE.Mesh(box, carbon); arm.scale.set(0.16, 0.06, armLen * 1.6); arm.position.set(P[0] * 0.33, 0, P[1] * 0.33); arm.rotation.y = -ang + Math.PI / 2; arm.castShadow = true; g.add(arm);
+      const mx = P[0] * 0.92, mz = P[1] * 0.92;
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.2, 14), std(0x33373f, 0.4, 0.5)); motor.position.set(mx, 0.08, mz); motor.castShadow = true; g.add(motor);
+      const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 0.08, 14), emis(accent, 0.3)); bell.position.set(mx, 0.2, mz); g.add(bell);
+      // prop pivot (spins)
+      const prop = new THREE.Group(); prop.position.set(mx, 0.26, mz);
+      const bladeMat = new THREE.MeshStandardMaterial({ color: 0xdfe8f5, transparent: true, opacity: 0.55, roughness: 0.3, side: THREE.DoubleSide });
+      for (let bI = 0; bI < 3; bI++) { const blade = new THREE.Mesh(box, bladeMat); blade.scale.set(0.9, 0.02, 0.14); blade.rotation.y = (bI / 3) * Math.PI * 2; blade.position.set(Math.cos(blade.rotation.y) * 0.42, 0, Math.sin(blade.rotation.y) * 0.42); prop.add(blade); }
+      g.add(prop); this.props.push(prop);
     });
+
+    // FPV camera (tilted up at front, +z)
+    const camHouse = new THREE.Mesh(box, std(0x202228, 0.5)); camHouse.scale.set(0.42, 0.42, 0.3); camHouse.position.set(0, 0.28, 0.5); camHouse.rotation.x = -0.5; camHouse.castShadow = true; g.add(camHouse);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 12), emis(0x7fe0ef, 0.5)); lens.rotation.x = Math.PI / 2 - 0.5; lens.position.set(0, 0.36, 0.66); g.add(lens);
+    // VTX antenna (pagoda) at back
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 8), std(0x222)); mast.position.set(0, 0.5, -0.6); mast.rotation.x = 0.3; g.add(mast);
+    const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 10), std(0xf0efe6, 0.6)); pod.position.set(0, 0.78, -0.66); g.add(pod);
+    // LiPo battery strapped on top
+    const batt = new THREE.Mesh(box, std(0xf2c14e, 0.5)); batt.scale.set(0.5, 0.26, 0.9); batt.position.set(0, 0.5, -0.05); batt.castShadow = true; g.add(batt);
+    const strap = new THREE.Mesh(box, std(0x111)); strap.scale.set(0.56, 0.04, 0.2); strap.position.set(0, 0.5, -0.05); g.add(strap);
+    // nav LEDs
+    [[0.9, 0.9, 0x37c88a], [-0.9, 0.9, 0x37c88a], [0.9, -0.9, 0xff5a4d], [-0.9, -0.9, 0xff5a4d]].forEach((L) => { const led = new THREE.Mesh(box, emis(L[2], 1)); led.scale.set(0.14, 0.04, 0.14); led.position.set(L[0], 0.02, L[1]); g.add(led); });
     return g;
+  }
+
+  _tryLoadHeroGLB() {
+    // If a real model is dropped at world-src/static/drone.glb (and ASSETS.droneGLB=true) it replaces the quad.
+    if (!ASSETS.droneGLB) return;
+    const url = import.meta.env.BASE_URL + 'drone.glb';
+    new GLTFLoader().load(url, (gltf) => {
+      const model = gltf.scene;
+      model.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
+      const bb = new THREE.Box3().setFromObject(model); const size = new THREE.Vector3(); bb.getSize(size);
+      const sc = 4.5 / (Math.max(size.x, size.y, size.z) || 1); model.scale.setScalar(sc);
+      if (this.hero) this.hero.visible = false;
+      this.heroModel = model; this.heroPivot.add(model);
+    }, undefined, () => { /* no file -> keep the procedural quad */ });
   }
   _dash() {
     const c = document.createElement('canvas'); c.width = 512; c.height = 288; const g = c.getContext('2d');
@@ -133,7 +184,11 @@ export default class Zones {
     for (const z of this.list) {
       z.ring.rotation.z += delta * 0.001;
       z.core.rotation.y += delta * 0.002;
-      if (this.hero && z.key === 'drone_build') this.hero.rotation.y = elapsed * 0.6;
+      if (z.key === 'drone_build' && this.heroPivot) {
+        this.heroPivot.rotation.y = elapsed * 0.5;
+        this.heroPivot.position.y = 4.2 + Math.sin(elapsed * 1.6) * 0.35;
+        if (this.props) for (const p of this.props) p.rotation.y += delta * 0.06;
+      }
       if (!v || !v.chassis) continue;
       const d = Math.hypot(v.chassis.position.x - z.x, v.chassis.position.z - z.z);
       if (d < 12 && d < nd) { nd = d; near = z; }
