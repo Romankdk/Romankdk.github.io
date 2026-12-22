@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore — Roman Khadka</title>
+<meta name="description" content="Drive through Roman Khadka's immersive 3D portfolio — three worlds: Cybersecurity, Cinematic and Drones. Built with Three.js + cannon-es.">
+</head>
+<body>
+<canvas class="webgl"></canvas>
+
+<div id="loader"><div class="lw"><div class="l">LOADING WORLD…</div><div class="bar"><i></i></div></div></div>
+
+<div id="hud" class="hidden">
+  <div class="tl">
+    <div class="gauge"><div class="k">Speed</div><div class="v"><span id="gSpd">0</span><small> km/h</small></div></div>
+    <div class="gauge"><div class="k">Gear</div><div class="v"><span id="gGear">N</span></div></div>
+  </div>
+  <div id="worldTag">Entry Plaza</div>
+  <div class="tr">
+    <button class="btn" id="btnReset" title="Reset car (R)">⟲ Reset</button>
+    <button class="btn" id="btnCam" title="Camera (V)">Camera</button>
+    <button class="btn" id="btnMenu">☰ Worlds</button>
+  </div>
+  <div id="hint"></div>
+  <div id="toast"></div>
+</div>
+
+<div id="menu" class="hidden"></div>
+
+<aside id="panel" aria-hidden="true">
+  <div class="p-head"><div><h2 id="paT"></h2><span class="tag" id="paTag"></span></div><button class="x" id="paX" aria-label="Close">✕</button></div>
+  <div class="p-body" id="paB"></div>
+</aside>
+
+<div id="intro">
+  <div class="card">
+    <h1>Roman Khadka — <span>three worlds</span></h1>
+    <p class="sub">Cybersecurity analyst &amp; creative technologist. Drive the car through my little universe and pull up to any display to open it.</p>
+    <div class="worlds3">
+      <div class="w"><b>🛡 Cybersecurity</b><small>SOC, GRC, labs &amp; projects</small></div>
+      <div class="w"><b>🎬 Cinematic</b><small>film &amp; photography</small></div>
+      <div class="w"><b>🚁 Drones &amp; Beyond</b><small>FPV builds &amp; tech</small></div>
+    </div>
+    <div class="keys">
+      <div><kbd>W</kbd><kbd>S</kbd> gas / brake</div>
+      <div><kbd>A</kbd><kbd>D</kbd> steer</div>
+      <div><kbd>Space</kbd> brake &nbsp; <kbd>R</kbd> reset</div>
+      <div><kbd>V</kbd> camera &nbsp; <kbd>Esc</kbd> close</div>
+    </div>
+    <button class="big" id="btnStart">▶ Enter the world</button>
+    <div class="links">
+      <a href="/index.html">Academic home</a><a href="/classic.html">Classic CV</a><a href="/lab.html">Interactive labs</a>
+    </div>
+    <p class="muted">Interactive-3D concept inspired by <a href="https://bruno-simon.com/" target="_blank" rel="noopener">Bruno Simon</a> — built from scratch with my own engine, world &amp; assets.</p>
+  </div>
+</div>
+
+<div id="fallback" class="hidden">
+  <div class="card">
+    <h1>Roman Khadka</h1>
+    <p class="sub">The 3D view can't run here. Here are the links straight up.</p>
+    <div class="links">
+      <a href="/index.html">Academic home</a><a href="/classic.html">Classic CV</a><a href="/lab.html">Interactive labs</a><a href="/Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

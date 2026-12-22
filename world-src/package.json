@@ -1,0 +1,20 @@
+{
+  "name": "roman-world",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Roman Khadka — immersive 3D portfolio (Three.js + cannon-es). Original work; interactive-3D concept inspired by Bruno Simon.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compress": "node scripts/compress.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}
