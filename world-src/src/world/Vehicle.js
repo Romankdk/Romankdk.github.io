@@ -22,7 +22,7 @@ export default class Vehicle {
   _buildBody() {
     const P = this.physics;
     const chassisShape = new CANNON.Box(new CANNON.Vec3(1.0, 0.45, 2.0));
-    this.chassis = new CANNON.Body({ mass: 160, material: P.materials.obj });
+    this.chassis = new CANNON.Body({ mass: 185, material: P.materials.obj });
     this.chassis.addShape(chassisShape, new CANNON.Vec3(0, 0.1, 0));
     this.chassis.position.copy(this.spawn);
     this.chassis.angularDamping = 0.4;
@@ -139,16 +139,26 @@ export default class Vehicle {
     steerTarget = Math.max(-1, Math.min(1, steerTarget));
 
     const v = this.vehicle;
-    const maxSteer = 0.55;
-    this.steer += (steerTarget * maxSteer - this.steer) * 0.18;
+    const spd = this.chassis.velocity.length() * 3.6; // km/h
+    const vfwd = this.chassis.velocity.x * this.forward.x + this.chassis.velocity.z * this.forward.z;
+    const movingFwd = vfwd >= 0;
+
+    // speed-sensitive steering: full lock when slow, tighter when fast (stable)
+    const steerLimit = 0.55 - Math.min(0.30, spd / 170);
+    this.steer += (steerTarget * steerLimit - this.steer) * 0.16;
     v.setSteeringValue(this.steer, 0);
     v.setSteeringValue(this.steer, 1);
 
-    const engine = 950;
-    const force = -throttle * engine; // W drives the nose (+z) forward on this wheel setup
+    // engine + braking
+    const TOP = 60, REV = 24, engine = 760;
+    let force = -throttle * engine; // W drives the nose (+z) forward
+    let brakeForce = brake ? 26 : (throttle === 0 ? 4 : 0); // Space = handbrake, coast drag
+    if (throttle > 0 && !movingFwd && spd > 1) { force = 0; brakeForce = 22; } // W while rolling back = brake
+    if (throttle < 0 && movingFwd && spd > 1) { force = 0; brakeForce = 22; }  // S while moving fwd = brake
+    if (throttle > 0 && movingFwd && spd > TOP) force = 0;                      // cap forward top speed
+    if (throttle < 0 && !movingFwd && spd > REV) force = 0;                     // cap reverse speed
     v.applyEngineForce(force, 2);
     v.applyEngineForce(force, 3);
-    const brakeForce = brake ? 18 : (throttle === 0 ? 2.2 : 0);
     for (let i = 0; i < 4; i++) v.setBrake(brakeForce, i);
 
     // sync wheels
