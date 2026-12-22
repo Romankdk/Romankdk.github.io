@@ -555,7 +555,7 @@ main,footer,.nav,.hero{position:relative;z-index:1}
     <div><dt>Location</dt><dd>New York City · on-site or hybrid</dd></div>
     <div><dt>Degree</dt><dd>B.S. CS &amp; Information Security, Dec 2026</dd></div>
     <div><dt>Experience</dt><dd>Cybersecurity Analyst Intern, NYC DSS</dd></div>
-    <div><dt>Certs</dt><dd>Google Cybersecurity · Cisco · Security+ in progress</dd></div>
+    <div><dt>Certs</dt><dd>CompTIA Security+ · Google Cybersecurity · AMD ROCm · Cisco</dd></div>
     <div><dt>Tools</dt><dd>Splunk, Wireshark, Autopsy, Linux, Python</dd></div>
   </dl>
   <div class="wrap">
@@ -582,7 +582,7 @@ main,footer,.nav,.hero{position:relative;z-index:1}
         <ul>
           <li>Monitored and triaged security events in Splunk SIEM, analyzing email logs and user activity across 15,000+ employees to detect threats and anomalous behavior.</li>
           <li>Ran vulnerability assessments and security control checks against NIST CSF and NIST SP 800-53, and wrote risk-ranked remediation reports.</li>
-          <li>Analyzed phishing threats and built incident response training modules to reduce human-factor risk.</li>
+          <li>Performed phishing threat analysis and built New Employee Orientation security-awareness training (repeat-clicker modules) delivered to 15,000+ employees.</li>
           <li>Built Splunk dashboards that turned raw logs into compliance and risk metrics, and presented findings to senior leadership.</li>
           <li>Tracked remediation work in Azure DevOps and coordinated across teams to close security gaps on schedule.</li>
           <li>Evaluated AnythingLLM for GRC compliance workflows, checking output accuracy and finding automation use cases.</li>
@@ -599,6 +599,16 @@ main,footer,.nav,.hero{position:relative;z-index:1}
           <li>Managed user access controls, asset documentation, and system troubleshooting for IT security and compliance.</li>
         </ul>
         <div class="tags"><span class="tag">Vulnerability scanning</span><span class="tag">Access control</span><span class="tag">Windows</span><span class="tag">Linux</span></div>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><span class="when">Mar 2020 – Nov 2020</span><span class="where">Vine Software Innovation Company<br>Nepal</span></div>
+      <div>
+        <h3>UI Designer</h3>
+        <ul>
+          <li>Designed websites, apps and logos for client projects using Figma, Adobe Illustrator and Photoshop.</li>
+        </ul>
+        <div class="tags"><span class="tag">Figma</span><span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">UI design</span></div>
       </div>
     </article>
   </div>
@@ -843,14 +853,15 @@ Pick a file and press "Run scan".</pre></div>
       </figure>
     </div>
     <div class="certs">
+      <div class="cert"><div><b>CompTIA Security+</b><span>CompTIA</span></div><span class="pill done">Earned</span></div>
       <div class="cert"><div><b>Google Cybersecurity Professional Certificate</b><span>Google · Coursera</span></div><span class="pill done">Earned</span></div>
+      <div class="cert"><div><b>AMD ROCm Certified Associate</b><span>AMD · verified on Credly</span></div><span class="pill done">Earned</span></div>
       <div class="cert"><div><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy · completed Sep 6, 2026 · Cert ID <span class="mono">be4bd88a-2d44-436c-8b9d-b0e803d241d9</span></span></div><span class="pill done">Earned</span></div>
-      <div class="cert"><div><b>CompTIA Security+</b><span>CompTIA</span></div><span class="pill prog">In progress</span></div>
       <div class="cert"><div><b>Ethical Hacker</b><span>Cisco Networking Academy</span></div><span class="pill prog">In progress</span></div>
-      <div class="cert"><div><b>SOC Level 1 learning path</b><span>TryHackMe</span></div><span class="pill prog">In progress</span></div>
+      <div class="cert"><div><b>LinkedIn Learning courses</b><span>Cybersecurity Foundations · Cybersecurity at Work · Advanced Intrusion Detection for SOC Analysts · Ethical Hacking: Wireless Networks · OT Cybersecurity Essentials · Practical GitHub Actions</span></div><span class="pill done">Completed</span></div>
     </div>
     <div class="edu">
-      <div><span class="when">Expected Dec 2026</span><h3 style="margin-top:6px">B.S. Computer Science &amp; Information Security</h3><p>CUNY John Jay College of Criminal Justice. Coursework: Network Security &amp; Forensics, Computer Security &amp; Forensics, Cryptography &amp; Cryptanalysis, Linux System Administration &amp; Security, Computer Networking, Operating Systems, Cybersecurity Capstone I &amp; II.</p></div>
+      <div><span class="when">Dec 2026</span><h3 style="margin-top:6px">B.S. Computer Science &amp; Information Security</h3><p>CUNY John Jay College of Criminal Justice (completed). Coursework: Network Security &amp; Forensics, Computer Security &amp; Forensics, Cryptography &amp; Cryptanalysis, Linux System Administration &amp; Security, Computer Networking, Operating Systems, Cybersecurity Capstone I &amp; II.</p></div>
       <div><span class="when">Jul 2024</span><h3 style="margin-top:6px">A.S. Computer Science</h3><p>CUNY LaGuardia Community College · Dean's List</p></div>
     </div>
   </div>
@@ -959,8 +970,8 @@ const JOURNALS = {
     whoami:()=>'Yogendra "Roman" Khadka\nEntry-level SOC Analyst · New York City\nB.S. Computer Science & Information Security, John Jay College (Dec 2026)\nI like turning noisy logs into a clear story of what happened.',
     skills:()=>'[soc]       Splunk SIEM, alert triage, phishing analysis, incident response, MITRE ATT&CK\n[network]   TCP/IP, DNS, IDS/IPS, Wireshark, tcpdump, ntopng\n[forensics] Autopsy, JumpList Explorer, ShellBags Explorer\n[grc]       NIST CSF, NIST SP 800-53\n[systems]   Linux, Windows Server, AWS EC2, Azure, Docker\n[scripting] Python, PowerShell, Bash, SQL',
     projects:()=>'1  <a href="#p-lab">SOC & Honeypot Lab</a>         triage a live-style alert queue\n2  <a href="#p-phish">Phishing Analysis Trainer</a>  analyze 3 reported emails\n3  <a href="#p-scan">Cloud Malware Scanner</a>      hash and scan a file\n4  <a href="#p-dfir">Windows Artifact Case</a>      solve a data-theft case\n5  <a href="#p-seed">SEED Attack Labs</a>           attack labs, defender notes',
-    certs:()=>'[✓] Google Cybersecurity Professional Certificate\n[✓] Cisco Networking Academy: Introduction to Cybersecurity (Sep 2026)\n[~] CompTIA Security+ (in progress)\n[~] Cisco Ethical Hacker (in progress)\n[~] TryHackMe SOC Level 1 (in progress)',
-    experience:()=>'2025  Cybersecurity Analyst Intern · NYC Department of Social Services\n      Splunk triage across 15,000+ employees · NIST CSF / 800-53 assessments\n2022  Student IT Technician · Norwich University ITS\n      30% fewer security incidents across 500+ endpoints',
+    certs:()=>'[✓] CompTIA Security+\n[✓] Google Cybersecurity Professional Certificate\n[✓] AMD ROCm Certified Associate (Credly)\n[✓] Cisco Networking Academy: Introduction to Cybersecurity (Sep 2026)\n[~] Cisco Ethical Hacker (in progress)\n[✓] LinkedIn Learning: Cybersecurity Foundations · Cybersecurity at Work · Advanced Intrusion Detection · Ethical Hacking: Wireless Networks · OT Cybersecurity Essentials · Practical GitHub Actions',
+    experience:()=>'2025  Cybersecurity Analyst Intern · NYC Department of Social Services\n      Splunk triage across 15,000+ employees · NIST CSF / 800-53 · security training to 15,000+ staff\n2022  Student IT Technician · Norwich University ITS\n      30% fewer security incidents across 500+ endpoints\n2020  UI Designer · Vine Software Innovation Company (Nepal)\n      Websites, apps and logos in Figma, Illustrator and Photoshop',
     contact:()=>'email    khadkaroman200@gmail.com\nschool   yogendra.khadka63@login.cuny.edu\nlinkedin <a href="https://www.linkedin.com/in/roman-khadka1/" target="_blank" rel="noopener">linkedin.com/in/roman-khadka1</a>\ngithub    <a href="https://github.com/Romankdk" target="_blank" rel="noopener">github.com/Romankdk</a>',
     resume:()=>'Opening resume: <a href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener">Yogendra_Khadka_Resume.pdf</a>',
     'sudo hire roman':()=>'<span class="p">[sudo] password for recruiter: ********</span>\nAccess granted. Next step: email khadkaroman200@gmail.com',

@@ -523,8 +523,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="hero" id="start" data-wp="Start">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="status"><i></i>Graduating December 2026 · open to entry-level security roles</span>
-        <h1>Yogendra<span class="ln2">Khadka</span><small>Computer Science &amp; Information Security student at John Jay College, CUNY. Most people call me Roman.</small></h1>
+        <span class="status"><i></i>B.S. completed December 2026 · open to entry-level security roles</span>
+        <h1>Yogendra<span class="ln2">Khadka</span><small>Computer Science &amp; Information Security graduate from John Jay College, CUNY. Most people call me Roman.</small></h1>
         <p class="intro">I study how systems are built, broken and defended. My coursework covers networks, cryptography, Linux administration and digital forensics, and I've put it to work in a cybersecurity internship with the NYC Department of Social Services and in my own home security lab.</p>
         <div class="actions">
           <a class="btn solid" href="Yogendra_Khadka_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>View resume</a>
@@ -581,7 +581,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <span class="when">Fall 2024 to December 2026</span>
             <h3>John Jay College of Criminal Justice, CUNY</h3>
             <p>Bachelor of Science in Computer Science &amp; Information Security. Upper-level work in operating systems, networking, cryptography, Linux security, forensics, and a two-semester cybersecurity capstone.</p>
-            <span class="tag">B.S. CS &amp; Information Security</span><span class="tag">Expected Dec 2026</span>
+            <span class="tag">B.S. CS &amp; Information Security</span><span class="tag">Completed Dec 2026</span>
           </div>
         </li>
       </ol>
@@ -616,8 +616,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section id="projects" data-wp="Projects">
     <div class="wrap sec">
-      <div class="sec-label"><h2>Projects</h2><p>Work I built outside of assignments, plus lab work from my forensics course.</p></div>
+      <div class="sec-label"><h2>Projects</h2><p>Security tools I build and keep on GitHub, plus lab work from my courses.</p></div>
       <div>
+        <article class="pj">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
+              <g font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle">
+                <rect x="36" y="82" width="54" height="60" rx="6" fill="#16294a" stroke="#9fe6f2"/><text x="63" y="160" fill="#cfe0f5">file</text>
+                <g stroke="#e2b84f" stroke-width="2" fill="none"><rect x="150" y="96" width="34" height="28" rx="4" fill="#3a2f12"/><path d="M156 96 v-7 a11 11 0 0 1 22 0 v7"/></g><text x="167" y="160" fill="#e2b84f">AES-256</text>
+                <rect x="232" y="82" width="58" height="60" rx="6" fill="#16294a" stroke="#9fe3b8"/><text x="261" y="160" fill="#9fe3b8">ciphertext</text>
+                <path d="M90 112 H150 M184 112 H232" stroke="#3d5f93" stroke-width="1.5" fill="none"/>
+                <g fill="#9fe6f2"><circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M90 112 H150"/></circle><circle r="3"><animateMotion dur="2.2s" repeatCount="indefinite" begin="1.1s" path="M184 112 H232"/></circle></g>
+              </g>
+            </svg><span class="cap">encrypt in browser · key in URL #</span>
+          </div>
+          <div class="pj-body">
+            <div class="pj-top"><h3><a href="https://github.com/Romankdk/secure-share" target="_blank" rel="noopener" style="color:inherit">secure-share</a></h3><span class="pill done">Finished</span></div>
+            <p>End-to-end encrypted, self-destructing file sharing.</p>
+            <ul><li>Files are encrypted with AES-256-GCM in the browser; the key lives only in the URL fragment, so the server stores ciphertext only.</li></ul>
+            <div class="tools"><span class="tag">Web Crypto API</span><span class="tag">AES-256-GCM</span><span class="tag">Flask</span></div>
+          </div>
+        </article>
         <article class="pj">
           <div class="viz" aria-hidden="true">
             <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet">
@@ -676,6 +695,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <div class="tools"><span class="tag">Autopsy</span><span class="tag">JumpList Explorer</span><span class="tag">ShellBags Explorer</span></div>
           </div>
         </article>
+        <p style="margin-top:14px;color:var(--muted);font-size:.92rem">More security tools on <a href="https://github.com/Romankdk" target="_blank" rel="noopener">GitHub</a> — logwatch (log-based intrusion detector), port-scanner, and a phishing-email-analyzer.</p>
       </div>
     </div>
   </section>
@@ -699,8 +719,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <ul>
               <li>Monitored and triaged security events in Splunk SIEM, flagging threats and unusual user activity.</li>
               <li>Ran vulnerability assessments and control checks, and wrote risk-ranked remediation reports.</li>
-              <li>Analyzed phishing threats and built incident response training for staff.</li>
-              <li>Tracked remediation in Azure DevOps and evaluated an AI tool (AnythingLLM) for compliance work.</li>
+              <li>Analyzed phishing threats and built security-awareness training delivered to 15,000+ staff.</li>
+              <li>Tracked remediation in Azure DevOps and integrated an AI tool (AnythingLLM) into GRC compliance work.</li>
             </ul>
             <div class="tools"><span class="tag">Splunk</span><span class="tag">NIST CSF</span><span class="tag">NIST 800-53</span><span class="tag">Azure DevOps</span><span class="tag">Phishing analysis</span><span class="tag">GRC</span></div>
           </div>
@@ -725,6 +745,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <div class="tools"><span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">Vulnerability scanning</span><span class="tag">Access control</span></div>
           </div>
         </article>
+        <article class="xcard">
+          <div class="xhead">
+            <div class="mono alt" aria-hidden="true">VS</div>
+            <div><h3>UI Designer</h3><div class="org">Vine Software Innovation Company</div></div>
+            <div class="when">Mar – Nov 2020<br>Nepal<br><span class="kind">Part-time</span></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>Figma</b><span>primary design tool, with Illustrator &amp; Photoshop</span></div>
+            <div class="stat"><b>Web + app</b><span>sites, apps and logos for clients</span></div>
+            <div class="stat"><b>UI/UX</b><span>early professional design experience</span></div>
+          </div>
+          <div class="xbody">
+            <ul>
+              <li>Designed websites, apps and logos for client projects in Figma, Adobe Illustrator and Photoshop.</li>
+            </ul>
+            <div class="tools"><span class="tag">Figma</span><span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">UI design</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -744,11 +782,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           </figure>
         </div>
         <div class="cert-list">
+          <div class="cert-row"><div><b>CompTIA Security+</b><span>CompTIA</span></div><span class="pill done">Earned</span></div>
           <div class="cert-row"><div><b>Google Cybersecurity Professional Certificate</b><span>Google, via Coursera</span></div><span class="pill done">Earned</span></div>
+          <div class="cert-row"><div><b>AMD ROCm Certified Associate</b><span>AMD · verified on Credly</span></div><span class="pill done">Earned</span></div>
           <div class="cert-row"><div><b>Introduction to Cybersecurity</b><span>Cisco Networking Academy, September 2026</span></div><span class="pill done">Earned</span></div>
-          <div class="cert-row"><div><b>CompTIA Security+</b><span>Studying now</span></div><span class="pill prog"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>In progress</span></div>
           <div class="cert-row"><div><b>Ethical Hacker</b><span>Cisco Networking Academy</span></div><span class="pill prog"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>In progress</span></div>
-          <div class="cert-row"><div><b>SOC Level 1 path</b><span>TryHackMe</span></div><span class="pill prog"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span>In progress</span></div>
+          <div class="cert-row"><div><b>LinkedIn Learning</b><span>Cybersecurity Foundations · Cybersecurity at Work · Advanced Intrusion Detection for SOC Analysts · Ethical Hacking: Wireless Networks · OT Cybersecurity Essentials · Practical GitHub Actions</span></div><span class="pill done">Completed</span></div>
         </div>
       </div>
     </div>
@@ -830,9 +869,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <table class="facts">
           <tr><th scope="row">Looking for</th><td>Entry-level SOC, security analyst, GRC or IT security roles</td></tr>
           <tr><th scope="row">Degree</th><td>B.S. Computer Science &amp; Information Security, John Jay College (CUNY)</td></tr>
-          <tr><th scope="row">Graduation</th><td>December 2026</td></tr>
-          <tr><th scope="row">Experience</th><td>Cybersecurity Analyst Intern, NYC DSS; Student IT Technician, Norwich University</td></tr>
-          <tr><th scope="row">Certifications</th><td>Google Cybersecurity and Cisco Intro to Cybersecurity; Security+ in progress</td></tr>
+          <tr><th scope="row">Graduation</th><td>December 2026 (completed)</td></tr>
+          <tr><th scope="row">Experience</th><td>Cybersecurity Analyst Intern, NYC DSS; Student IT Technician, Norwich University; UI Designer, Vine Software (Nepal)</td></tr>
+          <tr><th scope="row">Certifications</th><td>CompTIA Security+, Google Cybersecurity, AMD ROCm, Cisco Intro to Cybersecurity; Cisco Ethical Hacker in progress</td></tr>
           <tr><th scope="row">Core tools</th><td>Splunk, NIST CSF/800-53, Wireshark, Autopsy, Linux, Python, AWS</td></tr>
           <tr><th scope="row">Location</th><td>Queens, New York</td></tr>
         </table>
