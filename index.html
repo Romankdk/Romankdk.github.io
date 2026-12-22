@@ -130,6 +130,15 @@ main p + p{margin-top:12px}
 .certview .cv-txt{min-width:160px;flex:1}
 .certthumb{cursor:zoom-in;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block;max-width:240px;background:none;padding:0}
 .certthumb img{display:block;width:100%;height:auto}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:620px){.gallery{grid-template-columns:1fr}}
+.gcard{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.gcard .certthumb{max-width:none;border:0;border-radius:0;width:100%;background:#fff}
+.gcard .certthumb img{display:block;width:100%;height:auto}
+.gcard.badgecard .certthumb{display:grid;place-items:center;padding:22px;background:var(--panel)}
+.gcard.badgecard .certthumb img{width:auto;max-width:210px}
+.gcard figcaption{padding:11px 14px;font-weight:600;font-size:.95rem;color:var(--head)}
+.gcard figcaption span{display:block;font-weight:400;font-size:.82rem;color:var(--faint);margin-top:2px}
 
 /* skills */
 .skills{display:grid;gap:0}
@@ -340,17 +349,47 @@ footer a{color:var(--muted)}
         <li><div><b>Advanced Intrusion Detection for SOC Analysts</b><span>Infosec, via LinkedIn Learning · Dec 2026</span></div><span class="state on">Completed</span></li>
       </ul>
 
-      <div class="certview">
-        <img class="badge" src="certs/cisco-badge.png" alt="Cisco Networking Academy verified badge: Introduction to Cybersecurity" width="192" height="192">
-        <img class="badge" src="certs/amd-rocm-badge.png" alt="AMD ROCm Certified Associate badge" width="340" height="340">
-        <div class="cv-txt">
-          <b>Verified credentials</b>
-          <div style="color:var(--faint);font-size:.84rem;margin-top:3px">Cisco Introduction to Cybersecurity (Sep 6, 2026) · AMD ROCm Certified Associate (Credly)</div>
-          <button class="certthumb" id="certOpen" aria-label="View the Cisco certificate full size" style="margin-top:10px">
-            <img src="certs/cisco-certificate.jpg" alt="Certificate of completion for Introduction to Cybersecurity, awarded to Yogendra Khadka" width="1210" height="935" loading="lazy">
+      <h3 style="font-size:1rem;margin:24px 0 2px;color:var(--head)">Certificate gallery</h3>
+      <p style="color:var(--faint);font-size:.86rem;margin-bottom:4px">Click any certificate to see it full size.</p>
+      <div class="gallery">
+        <figure class="gcard">
+          <button class="certthumb" data-full="certs/cert-cisco-intro.png" aria-label="View Cisco Introduction to Cybersecurity certificate full size">
+            <img src="certs/cert-cisco-intro.png" alt="Cisco Introduction to Cybersecurity certificate" loading="lazy">
           </button>
-        </div>
+          <figcaption>Introduction to Cybersecurity<span>Cisco Networking Academy · Sep 2026</span></figcaption>
+        </figure>
+        <figure class="gcard badgecard">
+          <button class="certthumb" data-full="certs/amd-rocm-badge.png" aria-label="View AMD ROCm Certified Associate badge full size">
+            <img src="certs/amd-rocm-badge.png" alt="AMD ROCm Certified Associate badge">
+          </button>
+          <figcaption>AMD ROCm Certified Associate<span>AMD · verified on Credly</span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <button class="certthumb" data-full="certs/cert-cybersecurity-foundations.png" aria-label="View Cybersecurity Foundations certificate full size">
+            <img src="certs/cert-cybersecurity-foundations.png" alt="Cybersecurity Foundations certificate, LinkedIn Learning" loading="lazy">
+          </button>
+          <figcaption>Cybersecurity Foundations<span>LinkedIn Learning · Dec 2026</span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <button class="certthumb" data-full="certs/cert-cybersecurity-at-work.png" aria-label="View Cybersecurity at Work certificate full size">
+            <img src="certs/cert-cybersecurity-at-work.png" alt="Cybersecurity at Work certificate, LinkedIn Learning" loading="lazy">
+          </button>
+          <figcaption>Cybersecurity at Work<span>LinkedIn Learning · Dec 2026</span></figcaption>
+        </figure>
+        <figure class="gcard">
+          <button class="certthumb" data-full="certs/cert-advanced-intrusion-detection.png" aria-label="View Advanced Intrusion Detection certificate full size">
+            <img src="certs/cert-advanced-intrusion-detection.png" alt="Advanced Intrusion Detection for SOC Analysts certificate, Infosec via LinkedIn Learning" loading="lazy">
+          </button>
+          <figcaption>Advanced Intrusion Detection for SOC Analysts<span>Infosec · Dec 2026</span></figcaption>
+        </figure>
+        <figure class="gcard badgecard">
+          <button class="certthumb" data-full="certs/cisco-badge.png" aria-label="View Cisco verified badge full size">
+            <img src="certs/cisco-badge.png" alt="Cisco Networking Academy verified badge">
+          </button>
+          <figcaption>Cisco verified badge<span>Introduction to Cybersecurity</span></figcaption>
+        </figure>
       </div>
+      <p style="color:var(--faint);font-size:.84rem;margin-top:12px">Verified copies of CompTIA Security+ and the Google Cybersecurity Certificate are available on request.</p>
     </section>
 
     <section id="skills">
@@ -396,16 +435,20 @@ footer a{color:var(--muted)}
     var done=function(){var o=b.textContent;b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok');},1500);};
     try{navigator.clipboard.writeText(t).then(done,done);}catch(e){done();}
   });});
-  // certificate lightbox
-  var open=$('#certOpen');
-  if(open){open.addEventListener('click',function(){
-    var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Cisco certificate');
-    lb.innerHTML='<img src="certs/cisco-certificate.jpg" alt="Cisco Introduction to Cybersecurity certificate, full size"><button class="x" aria-label="Close">✕</button>';
-    var close=function(){lb.remove();document.removeEventListener('keydown',esc);open.focus();};
-    var esc=function(e){if(e.key==='Escape')close();};
-    lb.addEventListener('click',function(e){if(e.target===lb||e.target.className==='x')close();});
-    document.addEventListener('keydown',esc);document.body.appendChild(lb);lb.querySelector('.x').focus();
-  });}
+  // certificate lightbox — any thumbnail with data-full
+  document.querySelectorAll('.certthumb[data-full]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var src=btn.getAttribute('data-full');
+      var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Certificate');
+      var img=document.createElement('img');img.src=src;img.alt='Certificate, full size';
+      var x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.textContent='✕';
+      lb.appendChild(img);lb.appendChild(x);
+      var close=function(){lb.remove();document.removeEventListener('keydown',esc);btn.focus();};
+      var esc=function(e){if(e.key==='Escape')close();};
+      lb.addEventListener('click',function(e){if(e.target===lb||e.target===x)close();});
+      document.addEventListener('keydown',esc);document.body.appendChild(lb);x.focus();
+    });
+  });
   // active nav highlight
   var links={},ls=document.querySelectorAll('.mnav a[href^="#"]');
   ls.forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
