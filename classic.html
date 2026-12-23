@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Yogendra (Roman) Khadka - Computer Science & Information Security student at John Jay College (CUNY), graduating December 2026. An entry-level SOC analyst's clean resume page: education, experience, projects, skills and certifications.">
-<title>Yogendra Khadka</title>
+<meta name="description" content="Yogendra (Roman) Khadka, SOC analyst candidate in Queens, New York. B.S. Computer Science & Information Security, John Jay College (CUNY), December 2026. Security+ certified. Education, experience, projects, skills and certifications.">
+<title>Yogendra (Roman) Khadka | CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -177,6 +177,61 @@ footer a:hover{color:var(--accent)}
   .sec{grid-template-columns:130px 1fr;gap:20px}
   a{color:#000;border:0}
 }
+
+/* screen-only polish: nothing here reaches the printed CV */
+.figures{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 34px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.figures div{padding:18px 16px;border-left:1px solid var(--line)}
+.figures div:first-child{border-left:0}
+.figures dd{margin:0;font-family:var(--serif);font-size:2.3rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.figures dt{font-size:.82rem;color:var(--soft);margin-top:6px;line-height:1.35}
+@media (max-width:620px){.figures{grid-template-columns:1fr 1fr}.figures div:nth-child(3){border-left:0}.figures div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media print{.figures,.progress,.glow{display:none!important}}
+@media screen{
+  body{overflow-x:hidden}
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#E8C68F);z-index:20}
+  header.intro{position:relative;isolation:isolate}
+  .glow{position:absolute;inset:-20px -30vw 0;z-index:-1;pointer-events:none;
+    background:radial-gradient(420px 280px at var(--gx,62%) var(--gy,30%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+      radial-gradient(circle,color-mix(in srgb,var(--accent) 24%,transparent) 1px,transparent 1.6px) 0 0/24px 24px;
+    -webkit-mask:radial-gradient(60% 70% at 55% 40%,#000,transparent);mask:radial-gradient(60% 70% at 55% 40%,#000,transparent)}
+  header.intro .alias{background:linear-gradient(100deg,var(--accent) 30%,#E8C68F 50%,var(--accent) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;animation:sheen 6s linear infinite}
+  @keyframes sheen{from{background-position:150% 0}to{background-position:-100% 0}}
+  .links a{transition:translate .2s,background .2s,border-color .2s}
+  .links a:hover{translate:0 -3px}
+
+  .sec > h2::after{content:"";display:block;width:34px;height:2px;margin-top:10px;background:var(--accent);transition:width .7s .2s}
+  .sec > div{min-width:0}
+  .wait .sec > h2::after{width:0}
+
+  /* education and work read as a timeline */
+  #education .entry,#experience .entry{position:relative;padding-left:26px}
+  #education .entry::before,#experience .entry::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--rule)}
+  #education .entry::after,#experience .entry::after{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 2px var(--accent);transition:box-shadow .3s,background .3s}
+  #education .entry + .entry::after,#experience .entry + .entry::after{top:33px}
+  #education .entry + .entry,#experience .entry + .entry{border-top:0}
+  #education .entry:hover::after,#experience .entry:hover::after{background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+
+  /* projects as cards with a soft light under the pointer */
+  #projects .entry{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;background:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),var(--accent-soft),transparent 70%),var(--card);transition:translate .25s,box-shadow .25s,border-color .25s}
+  #projects .entry + .entry{border-top:1px solid var(--line);padding-top:20px}
+  #projects .entry:hover{translate:0 -3px;border-color:var(--accent);box-shadow:0 14px 30px -18px rgb(0 0 0 / .45)}
+
+  .skillrow .list.chipped{display:flex;flex-wrap:wrap;gap:6px}
+  .chipped span{border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:.86rem;background:var(--card);transition:translate .2s,border-color .2s,color .2s}
+  .chipped span:hover{translate:0 -2px;border-color:var(--accent);color:var(--accent)}
+
+  .cert{transition:padding .25s,background .25s;border-radius:6px}
+  .cert:hover{padding-left:10px;padding-right:10px;background:var(--accent-soft)}
+  .gcard{transition:translate .25s,box-shadow .25s,rotate .25s}
+  .gcard:hover{translate:0 -5px;rotate:-.6deg;box-shadow:0 18px 34px -20px rgb(0 0 0 / .55)}
+  .gcard .certthumb img{aspect-ratio:4/3;object-fit:contain;transition:scale .35s}
+  .gcard .certthumb:hover img{scale:1.04}
+  .tags span{transition:rotate .2s,border-color .2s}
+  .tags span:hover{rotate:-3deg;border-color:var(--accent)}
+
+  .reveal{transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.wait{opacity:0;translate:0 22px}
+}
 </style>
 </head>
 <body>
@@ -206,7 +261,7 @@ footer a:hover{color:var(--accent)}
   <header class="intro">
     <div class="eyebrow">
       <span class="dot"><i></i>Open to entry-level security roles</span>
-      <span class="mono">New York City · Graduated Dec 2026</span>
+      <span class="mono">Queens, New York · Graduated Dec 2026</span>
     </div>
     <h1>Yogendra <span class="alias">Khadka</span></h1>
     <p class="role">Computer Science &amp; Information Security graduate, and aspiring SOC analyst.</p>
@@ -222,6 +277,13 @@ footer a:hover{color:var(--accent)}
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
     </div>
   </header>
+
+  <dl class="figures">
+    <div><dd data-count="15000" data-plus="1">15,000+</dd><dt>employees' events monitored</dt></div>
+    <div><dd data-count="500" data-plus="1">500+</dd><dt>endpoints protected</dt></div>
+    <div><dd data-count="10">10</dd><dt>certificates earned</dt></div>
+    <div><dd data-count="5">5</dd><dt>security tools on GitHub</dt></div>
+  </dl>
 
   <section id="summary">
     <div class="sec">
@@ -343,6 +405,11 @@ footer a:hover{color:var(--accent)}
           <p>A forensics project from my coursework: reconstructed user activity from Windows artifacts using Eric Zimmerman's JumpList and ShellBags explorers and analyzed disk images in Autopsy.</p>
           <div class="badges"><span class="b">Autopsy</span><span class="b">Zimmerman tools</span><span class="b">Timeline analysis</span></div>
         </div>
+        <div class="entry">
+          <div class="top"><div><h3>Attack &amp; Cryptography Labs (SEED)</h3></div><span class="when">Fall 2026</span></div>
+          <p>Sandboxed attack labs from Cybersecurity Capstone II (Set-UID, Meltdown and Spectre, TLS/PKI, MD5 collision, Heartbleed) and a team project reproducing Morris Worm propagation in Docker.</p>
+          <div class="badges"><span class="b">Ubuntu</span><span class="b">Docker</span><span class="b">Cryptography</span></div>
+        </div>
         <p class="mono" style="margin-top:18px;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--faint)">More on <a href="https://github.com/Romankdk" target="_blank" rel="noopener">GitHub</a>. Prefer to try my capstone labs hands-on? The <a href="lab.html">interactive lab version</a> lets you work each one yourself.</p>
       </div>
     </div>
@@ -378,9 +445,9 @@ footer a:hover{color:var(--accent)}
         <div class="cert"><div><b>Cybersecurity Foundations</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state now">Completed</span></div>
         <div class="cert"><div><b>Cybersecurity at Work</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state now">Completed</span></div>
         <div class="cert"><div><b>Advanced Intrusion Detection for SOC Analysts</b><span>Infosec, via LinkedIn Learning · Dec 2026</span></div><span class="state now">Completed</span></div>
-        <div class="cert"><div><b>Ethical Hacking: Wireless Networks</b><span>LinkedIn Learning</span></div><span class="state now">Completed</span></div>
+        <div class="cert"><div><b>Ethical Hacking: Wireless Networks</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state now">Completed</span></div>
         <div class="cert"><div><b>OT Cybersecurity Essentials: Defending Critical Infrastructure</b><span>LinkedIn Learning</span></div><span class="state now">Completed</span></div>
-        <div class="cert"><div><b>Practical GitHub Actions</b><span>LinkedIn Learning</span></div><span class="state now">Completed</span></div>
+        <div class="cert"><div><b>Practical GitHub Actions</b><span>LinkedIn Learning · Dec 2026</span></div><span class="state now">Completed</span></div>
 
         <h3 style="font-size:1rem;margin:22px 0 2px;color:var(--ink)">Certificate gallery</h3>
         <p style="color:var(--faint);font-size:.85rem;margin-bottom:4px">Click any certificate to see it full size.</p>
@@ -390,6 +457,8 @@ footer a:hover{color:var(--accent)}
           <figure class="gcard"><button class="certthumb" type="button" data-full="certs/cert-cybersecurity-foundations.png" aria-label="View Cybersecurity Foundations certificate full size"><img src="certs/cert-cybersecurity-foundations.png" alt="Cybersecurity Foundations certificate, LinkedIn Learning" loading="lazy"></button><figcaption>Cybersecurity Foundations<span>LinkedIn Learning · Dec 2026</span></figcaption></figure>
           <figure class="gcard"><button class="certthumb" type="button" data-full="certs/cert-cybersecurity-at-work.png" aria-label="View Cybersecurity at Work certificate full size"><img src="certs/cert-cybersecurity-at-work.png" alt="Cybersecurity at Work certificate, LinkedIn Learning" loading="lazy"></button><figcaption>Cybersecurity at Work<span>LinkedIn Learning · Dec 2026</span></figcaption></figure>
           <figure class="gcard"><button class="certthumb" type="button" data-full="certs/cert-advanced-intrusion-detection.png" aria-label="View Advanced Intrusion Detection certificate full size"><img src="certs/cert-advanced-intrusion-detection.png" alt="Advanced Intrusion Detection for SOC Analysts certificate, Infosec via LinkedIn Learning" loading="lazy"></button><figcaption>Advanced Intrusion Detection for SOC Analysts<span>Infosec · Dec 2026</span></figcaption></figure>
+          <figure class="gcard"><button class="certthumb" type="button" data-full="certs/cert-ethical-hacking-wireless.png" aria-label="View Ethical Hacking Wireless Networks certificate full size"><img src="certs/cert-ethical-hacking-wireless.png" alt="Ethical Hacking: Wireless Networks certificate, LinkedIn Learning" loading="lazy"></button><figcaption>Ethical Hacking: Wireless Networks<span>LinkedIn Learning · Dec 2026</span></figcaption></figure>
+          <figure class="gcard"><button class="certthumb" type="button" data-full="certs/cert-github-actions.png" aria-label="View Practical GitHub Actions certificate full size"><img src="certs/cert-github-actions.png" alt="Practical GitHub Actions certificate, LinkedIn Learning" loading="lazy"></button><figcaption>Practical GitHub Actions<span>LinkedIn Learning · Dec 2026</span></figcaption></figure>
           <figure class="gcard badgecard"><button class="certthumb" type="button" data-full="certs/cisco-badge.png" aria-label="View Cisco verified badge full size"><img src="certs/cisco-badge.png" alt="Cisco Networking Academy verified badge"></button><figcaption>Cisco verified badge<span>Introduction to Cybersecurity</span></figcaption></figure>
         </div>
         <p style="color:var(--faint);font-size:.84rem;margin-top:12px">Verified copies of CompTIA Security+ and the Google Cybersecurity Certificate are available on request.</p>
@@ -413,7 +482,7 @@ footer a:hover{color:var(--accent)}
     <div class="sec">
       <h2><span class="n">07 / Reach me</span>Contact</h2>
       <div>
-        <p style="color:var(--soft);margin-bottom:16px">Available for full-time roles after I graduate in December 2026, and happy to talk sooner. Email is the fastest way to reach me.</p>
+        <p style="color:var(--soft);margin-bottom:16px">I finished my degree in December 2026 and I'm available for full-time roles. Email is the fastest way to reach me.</p>
         <div class="contact-rows">
           <div class="crow"><span>khadkaroman200@gmail.com<small>Personal</small></span><button class="copy" type="button" data-copy="khadkaroman200@gmail.com">Copy</button></div>
           <div class="crow"><span>yogendra.khadka63@login.cuny.edu<small>School</small></span><button class="copy" type="button" data-copy="yogendra.khadka63@login.cuny.edu">Copy</button></div>
@@ -427,7 +496,7 @@ footer a:hover{color:var(--accent)}
 </main>
 
 <footer class="page">
-  <span>© 2026 Yogendra (Roman) Khadka · New York, NY</span>
+  <span>© 2026 Yogendra (Roman) Khadka · Queens, NY</span>
   <span>Also as a <a href="3d/">3D portfolio</a> · <a href="lab.html">interactive lab</a></span>
 </footer>
 
@@ -443,6 +512,37 @@ footer a:hover{color:var(--accent)}
     const next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
     try{localStorage.setItem('yk-theme',next);}catch(e){}
   });
+
+  /* screen effects */
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const all=s=>[...document.querySelectorAll(s)];
+  const progress=document.body.appendChild(document.createElement('div')); progress.className='progress';
+  const onScroll=()=>{const h=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+(h>0?scrollY/h:0)+')';};
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  const intro=$('header.intro'), glow=document.createElement('div'); glow.className='glow'; glow.setAttribute('aria-hidden','true'); intro.prepend(glow);
+  intro.addEventListener('pointermove',e=>{const r=glow.getBoundingClientRect();glow.style.setProperty('--gx',(e.clientX-r.left)+'px');glow.style.setProperty('--gy',(e.clientY-r.top)+'px');});
+
+  all('#projects .entry').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+
+  all('.skillrow .list').forEach(list=>{
+    const parts=list.textContent.split('·').map(s=>s.trim());
+    list.textContent=''; list.classList.add('chipped');
+    parts.forEach(p=>{const s=document.createElement('span');s.textContent=p;list.append(s,' ');});
+  });
+
+  if(!calm && 'IntersectionObserver' in window){
+    /* threshold 0: tall sections must still appear on short screens */
+    const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');seen.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+    all('main > section').forEach(s=>{s.classList.add('reveal','wait');seen.observe(s);});
+    const tally=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting) return; tally.unobserve(e.target);
+      const el=e.target, end=+el.dataset.count, t0=performance.now();
+      const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('en-US')+(p===1&&el.dataset.plus?'+':'');if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);
+    }),{threshold:.5});
+    all('[data-count]').forEach(el=>tally.observe(el));
+  }
 
   /* print */
   $('#printBtn').addEventListener('click',()=>window.print());
